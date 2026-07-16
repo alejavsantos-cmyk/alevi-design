@@ -443,17 +443,10 @@ a { color: inherit; text-decoration: none; }
 
 .estudio-photo {
   aspect-ratio: 3 / 4;
-  background: var(--color-gray-light);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--color-gray);
-  font-size: 0.7rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  text-align: center;
-  padding: 1rem;
+  overflow: hidden;
 }
+
+.estudio-photo picture { display: block; width: 100%; height: 100%; }
 
 .estudio-photo img { width: 100%; height: 100%; object-fit: cover; }
 

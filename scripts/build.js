@@ -55,6 +55,8 @@ function head({ title, description, rel, ogImage, canonical }) {
   <meta property="og:description" content="${esc(description)}">
   ${ogImage ? `<meta property="og:image" content="${SITE.url}/${ogImage}">` : ""}
   ${canonical ? `<link rel="canonical" href="${SITE.url}/${canonical}">` : ""}
+  <meta name="theme-color" content="#fafaf8">
+  <link rel="icon" type="image/svg+xml" href="${rel}assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
@@ -64,7 +66,7 @@ function head({ title, description, rel, ogImage, canonical }) {
 <header class="site-header">
   <a class="wordmark" href="${rel || "./"}">
     <span class="wordmark-name">ALEVI DESIGN</span>
-    <span class="wordmark-sub">Alejandra Santos — Diseñadora de Interiores</span>
+    <span class="wordmark-sub">${esc(SITE.tagline)}</span>
   </a>
   <nav class="site-nav" id="site-nav" aria-label="Navegación principal">
     <a href="${rel || "./"}">Proyectos</a>
@@ -82,7 +84,7 @@ function foot(rel) {
   const year = new Date().getFullYear();
   return `</main>
 <footer class="site-footer">
-  <p>© ${year} ALEVI Design — Alejandra Santos</p>
+  <p>© ${year} ALEVI Design · Alejandra Santos</p>
 </footer>
 <script src="${rel}assets/js/main.js"></script>
 </body>
@@ -104,7 +106,7 @@ function buildIndex() {
       return `      <a class="project-card" href="proyectos/${p.slug}/">
         <picture>
           <source srcset="${img}/${m.cover.webp}" type="image/webp">
-          <img src="${img}/${m.cover.jpg}" alt="${esc(p.title)} — proyecto de diseño de interiores, imagen de portada" loading="${loading}">
+          <img src="${img}/${m.cover.jpg}" alt="${esc(p.title)}, proyecto de diseño de interiores. Imagen de portada" loading="${loading}">
         </picture>
         <span class="card-overlay">
           <span class="card-title">${esc(p.title)}</span>
@@ -115,14 +117,14 @@ function buildIndex() {
     .join("\n");
 
   const html = `${head({
-    title: `${SITE.name} — Portafolio de Diseño de Interiores`,
+    title: `${SITE.name} · Portafolio de Diseño de Interiores`,
     description: SITE.description,
     rel: "",
     ogImage: `assets/img/${DATA.projects[0].slug}/${MANIFEST[DATA.projects[0].slug].cover.jpg}`,
     canonical: "",
   })}
   <section class="intro">
-    <h1 class="visually-hidden">ALEVI Design — Portafolio de proyectos de diseño de interiores</h1>
+    <h1 class="visually-hidden">ALEVI Design, portafolio de proyectos de diseño de interiores</h1>
   </section>
   <section class="project-grid" aria-label="Proyectos">
 ${cards}
@@ -143,7 +145,7 @@ function buildProject(p) {
 
   const figures = m.images
     .map((im, i) => {
-      const alt = `${p.title} — render de interiores, vista ${i + 1}`;
+      const alt = `${p.title}, render de interiores, vista ${i + 1}`;
       const loading = i < 2 ? "eager" : "lazy";
       return `      <figure class="gallery-item">
         <a href="${img}/${im.webp}" class="lightbox-link" data-index="${i}">
@@ -166,7 +168,7 @@ ${m.plans
         <a href="${img}/${pl.webp}" class="lightbox-link">
           <picture>
             <source srcset="${img}/${pl.webp}" type="image/webp">
-            <img src="${img}/${pl.jpg}" alt="${esc(p.title)} — ${esc(pl.label)}" loading="lazy" width="${pl.w}" height="${pl.h}">
+            <img src="${img}/${pl.jpg}" alt="${esc(p.title)}, ${esc(pl.label)}" loading="lazy" width="${pl.w}" height="${pl.h}">
           </picture>
         </a>
         <figcaption>${esc(pl.label)}</figcaption>
@@ -214,7 +216,7 @@ ${vids
     : "";
 
   const html = `${head({
-    title: `${p.title} — ${SITE.name}`,
+    title: `${p.title} · ${SITE.name}`,
     description: `${p.description} Proyecto de diseño de interiores por ALEVI Design.`,
     rel,
     ogImage: `assets/img/${p.slug}/${m.cover.jpg}`,

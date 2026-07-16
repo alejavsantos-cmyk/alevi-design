@@ -35,7 +35,7 @@ import json
 import sys
 from pathlib import Path
 
-from PIL import Image
+from PIL import Image, ImageDraw
 
 try:
     import fitz  # PyMuPDF — solo necesario si hay carpetas docs/
@@ -107,14 +107,34 @@ def kb(path: Path) -> int:
     return round(path.stat().st_size / 1024)
 
 
-def pdf_page_image(page, max_w: int) -> Image.Image:
-    """Renderiza una página de PDF como imagen PIL al ancho máximo dado."""
+def pdf_page_image(page, max_w: int, redact_terms: list[str] | None = None) -> Image.Image:
+    """Renderiza una página de PDF como imagen PIL al ancho máximo dado.
+
+    Si se pasan `redact_terms` (ej. nombres de clientes), cada aparición se
+    cubre con un rectángulo blanco sobre la imagen renderizada. Se hace en la
+    imagen (no en el PDF) para no afectar el texto vecino, y como todas las
+    salidas son rasterizadas, el texto tapado no queda en ningún archivo final.
+    """
     zoom = max_w / page.rect.width
     pix = page.get_pixmap(matrix=fitz.Matrix(zoom, zoom), alpha=False)
-    return Image.open(io.BytesIO(pix.tobytes("png")))
+    img = Image.open(io.BytesIO(pix.tobytes("png")))
+    if redact_terms:
+        draw = ImageDraw.Draw(img)
+        pad_x = max(2, round(2 * zoom))
+        pad_y = 1  # mínimo vertical para no rozar las líneas de texto vecinas
+        for term in redact_terms:
+            for r in page.search_for(term):
+                # search_for devuelve coordenadas sin rotar; llevarlas al
+                # espacio visual de la página (páginas CAD suelen venir rotadas)
+                rr = r * page.rotation_matrix
+                draw.rectangle(
+                    [rr.x0 * zoom - pad_x, rr.y0 * zoom - pad_y, rr.x1 * zoom + pad_x, rr.y1 * zoom + pad_y],
+                    fill="white",
+                )
+    return img
 
 
-def process_docs(folder: Path, slug: str) -> tuple[list, list]:
+def process_docs(folder: Path, slug: str, redact_terms: list[str]) -> tuple[list, list]:
     """Procesa <folder>/docs/*.pdf → (planos, documentos)."""
     docs_dir = folder / "docs"
     plans, docs = [], []
@@ -135,7 +155,7 @@ def process_docs(folder: Path, slug: str) -> tuple[list, list]:
                 base = OUT_IMG / slug / f"plano-{plan_n:02d}"
                 entry = {"webp": f"{base.stem}.webp", "jpg": f"{base.stem}.jpg", "label": label}
                 if needs_build(pdf_path, base.with_suffix(".webp")):
-                    meta = save_pair(pdf_page_image(pdf[0], GALLERY_MAX_W), base)
+                    meta = save_pair(pdf_page_image(pdf[0], GALLERY_MAX_W, redact_terms), base)
                     entry.update(meta)
                     print(f"  {slug}/{base.stem}.webp  {kb(base.with_suffix('.webp'))} KB  ({label})")
                 else:
@@ -158,14 +178,14 @@ def process_docs(folder: Path, slug: str) -> tuple[list, list]:
                     out_pdf.parent.mkdir(parents=True, exist_ok=True)
                     new = fitz.open()
                     for page in pdf:
-                        img = flatten(pdf_page_image(page, DOC_PAGE_MAX_W))
+                        img = flatten(pdf_page_image(page, DOC_PAGE_MAX_W, redact_terms))
                         buf = io.BytesIO()
                         img.save(buf, "JPEG", quality=75, optimize=True)
                         p = new.new_page(width=img.width, height=img.height)
                         p.insert_image(p.rect, stream=buf.getvalue())
                     new.save(out_pdf, deflate=True, garbage=3)
                     new.close()
-                    save_pair(pdf_page_image(pdf[0], COVER_MAX_W), thumb)
+                    save_pair(pdf_page_image(pdf[0], COVER_MAX_W, redact_terms), thumb)
                     print(f"  {slug}/{out_pdf.name}  {round(kb(out_pdf) / 1024, 1)} MB "
                           f"({pdf.page_count} págs, orig: {round(pdf_path.stat().st_size / 1024 / 1024)} MB)  ({label})")
                 docs.append(entry)
@@ -218,14 +238,16 @@ def main() -> None:
             images.append(entry)
             total_out_kb += kb(base.with_suffix(".webp")) + kb(base.with_suffix(".jpg"))
 
+        # Portada del grid: primera imagen, o la indicada con "coverIndex" (base 1)
+        cover_src = sources[min(p.get("coverIndex", 1), len(sources)) - 1]
         cover_base = out_dir / "cover-800"
-        if needs_build(sources[0], cover_base.with_suffix(".webp")):
-            with Image.open(sources[0]) as im:
+        if needs_build(cover_src, cover_base.with_suffix(".webp")):
+            with Image.open(cover_src) as im:
                 save_pair(resize_to_width(im, COVER_MAX_W), cover_base)
             print(f"  {slug}/cover-800.webp  {kb(cover_base.with_suffix('.webp'))} KB")
         total_out_kb += kb(cover_base.with_suffix(".webp")) + kb(cover_base.with_suffix(".jpg"))
 
-        plans, docs = process_docs(folder, slug)
+        plans, docs = process_docs(folder, slug, p.get("redact", []))
 
         manifest[slug] = {
             "cover": {"webp": "cover-800.webp", "jpg": "cover-800.jpg"},

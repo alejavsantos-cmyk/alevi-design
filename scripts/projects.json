@@ -1,60 +1,63 @@
 {
   "site": {
     "name": "ALEVI DESIGN",
-    "tagline": "Alejandra Santos — Diseñadora de Interiores",
+    "tagline": "Alejandra Santos · Diseñadora de Interiores",
     "description": "Portafolio de ALEVI Design, estudio de diseño de interiores de Alejandra Santos. Proyectos residenciales y comerciales en Panamá.",
     "url": "https://USUARIO.github.io/REPO"
   },
   "projects": [
     {
       "slug": "condado-gardens",
-      "folder": "leyi-huang",
+      "folder": "condado-gardens",
       "title": "Condado Gardens",
       "category": "Residencial",
-      "description": "Diseño integral de sala, comedor, cuarto principal y cuartos secundarios: un apartamento que se siente cálido desde el primer día."
+      "description": "Diseño integral de sala, comedor y habitaciones. Un apartamento pensado para el día a día de la familia.",
+      "redact": ["LEYI HUANG"]
     },
     {
       "slug": "versalles-i",
-      "folder": "entrega-arianna",
+      "folder": "versalles-i",
       "title": "Versalles I",
       "category": "Residencial",
-      "description": "Sala, comedor y den diseñados como un solo gesto: madera, luz indirecta y espacio para vivir en calma.",
+      "description": "Sala, comedor y den en madera y luz cálida. Un espacio hecho para vivir en calma.",
       "videosKeep": ["D5_Clip 7_20240904_231045.mp4"]
     },
     {
       "slug": "margarita-colon",
-      "folder": "mirvat",
+      "folder": "margarita-colon",
       "title": "Margarita, Colón",
       "category": "Residencial",
-      "description": "Baños y habitaciones infantiles rediseñados para una familia: color, orden y detalles pensados para crecer con ellos."
+      "description": "Baños y habitaciones infantiles rediseñados para una familia. Espacios con color y orden, pensados para crecer con los niños.",
+      "redact": ["MIRVAT"]
     },
     {
       "slug": "clinica-campo-limberg",
       "folder": "clinica-campo-limberg",
       "title": "Clínica Campo Limberg",
       "category": "Comercial / Salud",
-      "description": "Espacios clínicos que no se sienten clínicos: calidez y funcionalidad para pacientes y equipo médico."
+      "description": "Una clínica que no se siente clínica. Interiores cálidos y funcionales para pacientes y equipo médico."
     },
     {
       "slug": "ph-albatross",
-      "folder": "hab-bianca",
-      "title": "Habitación Principal — PH Albatross",
+      "folder": "ph-albatross",
+      "title": "Habitación Principal PH Albatross",
       "category": "Residencial",
-      "description": "Una habitación principal pensada como refugio: textiles suaves, iluminación en capas y mobiliario a medida."
+      "description": "El cuarto principal de un penthouse, convertido en refugio. Luz suave, textiles y mobiliario hecho a medida."
     },
     {
-      "slug": "cocina-santa-maria",
-      "folder": "cocina-santa maria",
-      "title": "Cocina Santa María",
+      "slug": "renovacion-cocina",
+      "folder": "renovacion-cocina",
+      "title": "Renovación de Cocina",
       "category": "Residencial",
-      "description": "Rediseño de cocina: materiales nobles, almacenamiento inteligente y una isla que invita a quedarse."
+      "description": "Renovación completa de una cocina. Mármol, herrajes en cobre y una isla central donde pasa la vida.",
+      "coverIndex": 3
     },
     {
       "slug": "clinica-santiago-medicdent",
       "folder": "clinica-santiago-medicdent",
       "title": "Clínica Santiago Medicdent",
       "category": "Comercial / Salud",
-      "description": "Interiorismo para clínica dental: recepción y áreas de atención que transmiten confianza."
+      "description": "Interiorismo para una clínica dental en Santiago. Recepción y áreas de atención que transmiten confianza."
     },
     {
       "slug": "villa-navona",
