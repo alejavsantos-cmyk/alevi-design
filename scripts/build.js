@@ -156,9 +156,50 @@ function buildProject(p) {
     })
     .join("\n");
 
+  const plansSection = (m.plans || []).length
+    ? `    <section class="plans-section" aria-label="Planos del proyecto">
+      <h2>Planos</h2>
+      <div class="gallery gallery-plans">
+${m.plans
+  .map(
+    (pl, i) => `      <figure class="gallery-item">
+        <a href="${img}/${pl.webp}" class="lightbox-link">
+          <picture>
+            <source srcset="${img}/${pl.webp}" type="image/webp">
+            <img src="${img}/${pl.jpg}" alt="${esc(p.title)} — ${esc(pl.label)}" loading="lazy" width="${pl.w}" height="${pl.h}">
+          </picture>
+        </a>
+        <figcaption>${esc(pl.label)}</figcaption>
+      </figure>`
+  )
+  .join("\n")}
+      </div>
+    </section>`
+    : "";
+
+  const docsSection = (m.docs || []).length
+    ? `    <section class="docs-section" aria-label="Documentos del proyecto">
+      <h2>Documentos del proyecto</h2>
+      <div class="doc-grid">
+${m.docs
+  .map(
+    (d) => `        <a class="doc-card" href="${rel}assets/docs/${p.slug}/${d.pdf}" target="_blank" rel="noopener">
+          <picture>
+            <source srcset="${img}/${d.thumb_webp}" type="image/webp">
+            <img src="${img}/${d.thumb_jpg}" alt="Portada del documento: ${esc(d.label)}" loading="lazy">
+          </picture>
+          <span class="doc-label">${esc(d.label)}</span>
+          <span class="doc-meta">PDF · ${d.pages} páginas</span>
+        </a>`
+  )
+  .join("\n")}
+      </div>
+    </section>`
+    : "";
+
   const videoSection = vids.length
     ? `    <section class="video-section" aria-label="Videos del proyecto">
-      <h2>Recorridos del proyecto</h2>
+      <h2>${vids.length > 1 ? "Recorridos del proyecto" : "Recorrido del proyecto"}</h2>
       <div class="video-grid">
 ${vids
   .map(
@@ -189,6 +230,8 @@ ${vids
 ${figures}
     </section>
 ${videoSection}
+${plansSection}
+${docsSection}
     <p class="back-link"><a href="${rel}">← Volver a proyectos</a></p>
   </article>
 

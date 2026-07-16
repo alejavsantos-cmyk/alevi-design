@@ -1,187 +1,5 @@
 {
-  "clinica-campo-limberg": {
-    "cover": {
-      "webp": "cover-800.webp",
-      "jpg": "cover-800.jpg"
-    },
-    "images": [
-      {
-        "webp": "01-1920.webp",
-        "jpg": "01-1920.jpg",
-        "w": 1920,
-        "h": 1194
-      },
-      {
-        "webp": "02-1920.webp",
-        "jpg": "02-1920.jpg",
-        "w": 1920,
-        "h": 1280
-      },
-      {
-        "webp": "03-1920.webp",
-        "jpg": "03-1920.jpg",
-        "w": 1920,
-        "h": 1234
-      },
-      {
-        "webp": "04-1920.webp",
-        "jpg": "04-1920.jpg",
-        "w": 1920,
-        "h": 1214
-      }
-    ]
-  },
-  "clinica-santiago-medicdent": {
-    "cover": {
-      "webp": "cover-800.webp",
-      "jpg": "cover-800.jpg"
-    },
-    "images": [
-      {
-        "webp": "01-1920.webp",
-        "jpg": "01-1920.jpg",
-        "w": 1920,
-        "h": 1217
-      },
-      {
-        "webp": "02-1920.webp",
-        "jpg": "02-1920.jpg",
-        "w": 1920,
-        "h": 1098
-      },
-      {
-        "webp": "03-1920.webp",
-        "jpg": "03-1920.jpg",
-        "w": 1920,
-        "h": 1098
-      }
-    ]
-  },
-  "entrega-arianna": {
-    "cover": {
-      "webp": "cover-800.webp",
-      "jpg": "cover-800.jpg"
-    },
-    "images": [
-      {
-        "webp": "01-1920.webp",
-        "jpg": "01-1920.jpg",
-        "w": 1920,
-        "h": 1280
-      },
-      {
-        "webp": "02-1920.webp",
-        "jpg": "02-1920.jpg",
-        "w": 1920,
-        "h": 1280
-      },
-      {
-        "webp": "03-1920.webp",
-        "jpg": "03-1920.jpg",
-        "w": 1920,
-        "h": 1280
-      },
-      {
-        "webp": "04-1920.webp",
-        "jpg": "04-1920.jpg",
-        "w": 1920,
-        "h": 1280
-      },
-      {
-        "webp": "05-1920.webp",
-        "jpg": "05-1920.jpg",
-        "w": 1920,
-        "h": 1280
-      },
-      {
-        "webp": "06-1920.webp",
-        "jpg": "06-1920.jpg",
-        "w": 1920,
-        "h": 1280
-      },
-      {
-        "webp": "07-1920.webp",
-        "jpg": "07-1920.jpg",
-        "w": 1920,
-        "h": 1280
-      },
-      {
-        "webp": "08-1920.webp",
-        "jpg": "08-1920.jpg",
-        "w": 1920,
-        "h": 1280
-      },
-      {
-        "webp": "09-1920.webp",
-        "jpg": "09-1920.jpg",
-        "w": 1920,
-        "h": 1280
-      }
-    ]
-  },
-  "hab-bianca": {
-    "cover": {
-      "webp": "cover-800.webp",
-      "jpg": "cover-800.jpg"
-    },
-    "images": [
-      {
-        "webp": "01-1920.webp",
-        "jpg": "01-1920.jpg",
-        "w": 1920,
-        "h": 1280
-      },
-      {
-        "webp": "02-1920.webp",
-        "jpg": "02-1920.jpg",
-        "w": 1920,
-        "h": 1280
-      },
-      {
-        "webp": "03-1920.webp",
-        "jpg": "03-1920.jpg",
-        "w": 1920,
-        "h": 1280
-      },
-      {
-        "webp": "04-1920.webp",
-        "jpg": "04-1920.jpg",
-        "w": 1920,
-        "h": 1280
-      },
-      {
-        "webp": "05-1920.webp",
-        "jpg": "05-1920.jpg",
-        "w": 1920,
-        "h": 1280
-      },
-      {
-        "webp": "06-1920.webp",
-        "jpg": "06-1920.jpg",
-        "w": 1920,
-        "h": 1280
-      },
-      {
-        "webp": "07-1920.webp",
-        "jpg": "07-1920.jpg",
-        "w": 1920,
-        "h": 1280
-      },
-      {
-        "webp": "08-1920.webp",
-        "jpg": "08-1920.jpg",
-        "w": 1920,
-        "h": 1280
-      },
-      {
-        "webp": "09-1920.webp",
-        "jpg": "09-1920.jpg",
-        "w": 1920,
-        "h": 1280
-      }
-    ]
-  },
-  "leyi-huang": {
+  "condado-gardens": {
     "cover": {
       "webp": "cover-800.webp",
       "jpg": "cover-800.jpg"
@@ -265,9 +83,90 @@
         "w": 1920,
         "h": 1278
       }
+    ],
+    "plans": [],
+    "docs": [
+      {
+        "pdf": "doc-01.pdf",
+        "thumb_webp": "doc-01-thumb.webp",
+        "thumb_jpg": "doc-01-thumb.jpg",
+        "label": "Archivo de cotización",
+        "pages": 18
+      },
+      {
+        "pdf": "doc-02.pdf",
+        "thumb_webp": "doc-02-thumb.webp",
+        "thumb_jpg": "doc-02-thumb.jpg",
+        "label": "Shopping list",
+        "pages": 28
+      }
     ]
   },
-  "mirvat": {
+  "versalles-i": {
+    "cover": {
+      "webp": "cover-800.webp",
+      "jpg": "cover-800.jpg"
+    },
+    "images": [
+      {
+        "webp": "01-1920.webp",
+        "jpg": "01-1920.jpg",
+        "w": 1920,
+        "h": 1280
+      },
+      {
+        "webp": "02-1920.webp",
+        "jpg": "02-1920.jpg",
+        "w": 1920,
+        "h": 1280
+      },
+      {
+        "webp": "03-1920.webp",
+        "jpg": "03-1920.jpg",
+        "w": 1920,
+        "h": 1280
+      },
+      {
+        "webp": "04-1920.webp",
+        "jpg": "04-1920.jpg",
+        "w": 1920,
+        "h": 1280
+      },
+      {
+        "webp": "05-1920.webp",
+        "jpg": "05-1920.jpg",
+        "w": 1920,
+        "h": 1280
+      },
+      {
+        "webp": "06-1920.webp",
+        "jpg": "06-1920.jpg",
+        "w": 1920,
+        "h": 1280
+      },
+      {
+        "webp": "07-1920.webp",
+        "jpg": "07-1920.jpg",
+        "w": 1920,
+        "h": 1280
+      },
+      {
+        "webp": "08-1920.webp",
+        "jpg": "08-1920.jpg",
+        "w": 1920,
+        "h": 1280
+      },
+      {
+        "webp": "09-1920.webp",
+        "jpg": "09-1920.jpg",
+        "w": 1920,
+        "h": 1280
+      }
+    ],
+    "plans": [],
+    "docs": []
+  },
+  "margarita-colon": {
     "cover": {
       "webp": "cover-800.webp",
       "jpg": "cover-800.jpg"
@@ -351,7 +250,217 @@
         "w": 1920,
         "h": 1080
       }
-    ]
+    ],
+    "plans": [
+      {
+        "webp": "plano-01.webp",
+        "jpg": "plano-01.jpg",
+        "label": "Plano de revestimientos - Baño",
+        "w": 1920,
+        "h": 1243
+      },
+      {
+        "webp": "plano-02.webp",
+        "jpg": "plano-02.jpg",
+        "label": "Planta de cielo e iluminación - Cuarto niñas",
+        "w": 1920,
+        "h": 1243
+      },
+      {
+        "webp": "plano-03.webp",
+        "jpg": "plano-03.jpg",
+        "label": "Planta de cielo e iluminación - Cuarto niño",
+        "w": 1920,
+        "h": 1243
+      },
+      {
+        "webp": "plano-04.webp",
+        "jpg": "plano-04.jpg",
+        "label": "Planta de mobiliario - Cuarto niñas",
+        "w": 1920,
+        "h": 1243
+      },
+      {
+        "webp": "plano-05.webp",
+        "jpg": "plano-05.jpg",
+        "label": "Planta de mobiliario - Cuarto niño",
+        "w": 1920,
+        "h": 1243
+      }
+    ],
+    "docs": []
+  },
+  "clinica-campo-limberg": {
+    "cover": {
+      "webp": "cover-800.webp",
+      "jpg": "cover-800.jpg"
+    },
+    "images": [
+      {
+        "webp": "01-1920.webp",
+        "jpg": "01-1920.jpg",
+        "w": 1920,
+        "h": 1194
+      },
+      {
+        "webp": "02-1920.webp",
+        "jpg": "02-1920.jpg",
+        "w": 1920,
+        "h": 1280
+      },
+      {
+        "webp": "03-1920.webp",
+        "jpg": "03-1920.jpg",
+        "w": 1920,
+        "h": 1234
+      },
+      {
+        "webp": "04-1920.webp",
+        "jpg": "04-1920.jpg",
+        "w": 1920,
+        "h": 1214
+      }
+    ],
+    "plans": [],
+    "docs": []
+  },
+  "ph-albatross": {
+    "cover": {
+      "webp": "cover-800.webp",
+      "jpg": "cover-800.jpg"
+    },
+    "images": [
+      {
+        "webp": "01-1920.webp",
+        "jpg": "01-1920.jpg",
+        "w": 1920,
+        "h": 1280
+      },
+      {
+        "webp": "02-1920.webp",
+        "jpg": "02-1920.jpg",
+        "w": 1920,
+        "h": 1280
+      },
+      {
+        "webp": "03-1920.webp",
+        "jpg": "03-1920.jpg",
+        "w": 1920,
+        "h": 1280
+      },
+      {
+        "webp": "04-1920.webp",
+        "jpg": "04-1920.jpg",
+        "w": 1920,
+        "h": 1280
+      },
+      {
+        "webp": "05-1920.webp",
+        "jpg": "05-1920.jpg",
+        "w": 1920,
+        "h": 1280
+      },
+      {
+        "webp": "06-1920.webp",
+        "jpg": "06-1920.jpg",
+        "w": 1920,
+        "h": 1280
+      },
+      {
+        "webp": "07-1920.webp",
+        "jpg": "07-1920.jpg",
+        "w": 1920,
+        "h": 1280
+      },
+      {
+        "webp": "08-1920.webp",
+        "jpg": "08-1920.jpg",
+        "w": 1920,
+        "h": 1280
+      },
+      {
+        "webp": "09-1920.webp",
+        "jpg": "09-1920.jpg",
+        "w": 1920,
+        "h": 1280
+      }
+    ],
+    "plans": [],
+    "docs": []
+  },
+  "cocina-santa-maria": {
+    "cover": {
+      "webp": "cover-800.webp",
+      "jpg": "cover-800.jpg"
+    },
+    "images": [
+      {
+        "webp": "01-1920.webp",
+        "jpg": "01-1920.jpg",
+        "w": 1920,
+        "h": 1280
+      },
+      {
+        "webp": "02-1920.webp",
+        "jpg": "02-1920.jpg",
+        "w": 1920,
+        "h": 1280
+      },
+      {
+        "webp": "03-1920.webp",
+        "jpg": "03-1920.jpg",
+        "w": 1920,
+        "h": 1280
+      },
+      {
+        "webp": "04-1920.webp",
+        "jpg": "04-1920.jpg",
+        "w": 1920,
+        "h": 1280
+      },
+      {
+        "webp": "05-1920.webp",
+        "jpg": "05-1920.jpg",
+        "w": 1920,
+        "h": 1280
+      },
+      {
+        "webp": "06-1920.webp",
+        "jpg": "06-1920.jpg",
+        "w": 1920,
+        "h": 1280
+      }
+    ],
+    "plans": [],
+    "docs": []
+  },
+  "clinica-santiago-medicdent": {
+    "cover": {
+      "webp": "cover-800.webp",
+      "jpg": "cover-800.jpg"
+    },
+    "images": [
+      {
+        "webp": "01-1920.webp",
+        "jpg": "01-1920.jpg",
+        "w": 1920,
+        "h": 1217
+      },
+      {
+        "webp": "02-1920.webp",
+        "jpg": "02-1920.jpg",
+        "w": 1920,
+        "h": 1098
+      },
+      {
+        "webp": "03-1920.webp",
+        "jpg": "03-1920.jpg",
+        "w": 1920,
+        "h": 1098
+      }
+    ],
+    "plans": [],
+    "docs": []
   },
   "villa-navona": {
     "cover": {
@@ -376,6 +485,16 @@
         "jpg": "03-1920.jpg",
         "w": 1920,
         "h": 1440
+      }
+    ],
+    "plans": [],
+    "docs": [
+      {
+        "pdf": "doc-01.pdf",
+        "thumb_webp": "doc-01-thumb.webp",
+        "thumb_jpg": "doc-01-thumb.jpg",
+        "label": "Presentación de diseño - Muebles TV",
+        "pages": 8
       }
     ]
   }

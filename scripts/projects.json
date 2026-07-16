@@ -2,51 +2,66 @@
   "site": {
     "name": "ALEVI DESIGN",
     "tagline": "Alejandra Santos — Diseñadora de Interiores",
-    "description": "Portafolio de ALEVI Design, estudio de diseño de interiores de Alejandra Santos. Proyectos residenciales y comerciales.",
+    "description": "Portafolio de ALEVI Design, estudio de diseño de interiores de Alejandra Santos. Proyectos residenciales y comerciales en Panamá.",
     "url": "https://USUARIO.github.io/REPO"
   },
   "projects": [
     {
-      "slug": "leyi-huang",
-      "title": "Residencia Leyi Huang",
+      "slug": "condado-gardens",
+      "folder": "leyi-huang",
+      "title": "Condado Gardens",
       "category": "Residencial",
-      "description": "Diseño interior integral de sala, comedor, cuarto principal y cuartos secundarios."
+      "description": "Diseño integral de sala, comedor, cuarto principal y cuartos secundarios: un apartamento que se siente cálido desde el primer día."
     },
     {
-      "slug": "entrega-arianna",
-      "title": "Entrega Arianna",
+      "slug": "versalles-i",
+      "folder": "entrega-arianna",
+      "title": "Versalles I",
       "category": "Residencial",
-      "description": "Proyecto residencial completo con recorridos virtuales del espacio terminado."
+      "description": "Sala, comedor y den diseñados como un solo gesto: madera, luz indirecta y espacio para vivir en calma.",
+      "videosKeep": ["D5_Clip 7_20240904_231045.mp4"]
     },
     {
-      "slug": "mirvat",
-      "title": "Residencia Mirvat",
+      "slug": "margarita-colon",
+      "folder": "mirvat",
+      "title": "Margarita, Colón",
       "category": "Residencial",
-      "description": "Rediseño de baños y habitaciones infantiles para una residencia familiar."
+      "description": "Baños y habitaciones infantiles rediseñados para una familia: color, orden y detalles pensados para crecer con ellos."
     },
     {
       "slug": "clinica-campo-limberg",
+      "folder": "clinica-campo-limberg",
       "title": "Clínica Campo Limberg",
       "category": "Comercial / Salud",
-      "description": "Diseño interior de espacios clínicos, cálidos y funcionales."
+      "description": "Espacios clínicos que no se sienten clínicos: calidez y funcionalidad para pacientes y equipo médico."
     },
     {
-      "slug": "hab-bianca",
-      "title": "Habitación Bianca",
+      "slug": "ph-albatross",
+      "folder": "hab-bianca",
+      "title": "Habitación Principal — PH Albatross",
       "category": "Residencial",
-      "description": "Diseño de habitación personalizada con propuesta de mobiliario y paleta a medida."
+      "description": "Una habitación principal pensada como refugio: textiles suaves, iluminación en capas y mobiliario a medida."
+    },
+    {
+      "slug": "cocina-santa-maria",
+      "folder": "cocina-santa maria",
+      "title": "Cocina Santa María",
+      "category": "Residencial",
+      "description": "Rediseño de cocina: materiales nobles, almacenamiento inteligente y una isla que invita a quedarse."
     },
     {
       "slug": "clinica-santiago-medicdent",
+      "folder": "clinica-santiago-medicdent",
       "title": "Clínica Santiago Medicdent",
       "category": "Comercial / Salud",
-      "description": "Interiorismo para clínica dental: recepción y áreas de atención."
+      "description": "Interiorismo para clínica dental: recepción y áreas de atención que transmiten confianza."
     },
     {
       "slug": "villa-navona",
+      "folder": "villa-navona",
       "title": "Villa Navona",
       "category": "Residencial",
-      "description": "Propuesta de interiorismo y mobiliario para villa residencial."
+      "description": "Propuesta de interiorismo y mobiliario a medida para una villa residencial."
     }
   ]
 }

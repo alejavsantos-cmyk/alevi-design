@@ -12,29 +12,46 @@ HTML + CSS + JavaScript vanilla, sin frameworks, listo para GitHub Pages.
 ├── estudio/index.html            Sobre mí (bio + foto — pendiente de completar)
 ├── contacto/index.html           Contacto (placeholders [EMAIL], [TELÉFONO], [INSTAGRAM])
 ├── assets/
-│   ├── img/<slug>/               Imágenes optimizadas (WebP + JPG fallback)
+│   ├── img/<slug>/               Imágenes optimizadas (WebP + JPG fallback) + planos
 │   ├── video/<slug>/             Videos comprimidos (H.264) + pósters
+│   ├── docs/<slug>/              PDFs multipágina recomprimidos (cotizaciones, presentaciones)
 │   ├── css/style.css             Estilos (paleta y tipografía en :root)
 │   └── js/main.js                Lightbox + menú móvil
 ├── scripts/
-│   ├── optimize-images.py        Optimiza renders originales → assets/img/
+│   ├── optimize-images.py        Optimiza renders, planos y documentos → assets/
 │   ├── optimize-videos.js        Comprime videos originales → assets/video/
 │   ├── projects.json             Datos de cada proyecto (título, categoría, descripción)
 │   └── build.js                  Genera index.html, páginas de proyecto y sitemap.xml
 ├── sitemap.xml
-└── <slug>/                       Carpetas con originales pesados — NO van al repo (.gitignore)
+└── <carpeta>/                    Carpetas con originales pesados — NO van al repo (.gitignore)
 ```
 
-Las carpetas originales de proyecto (`leyi-huang/`, `mirvat/`, etc., con sus
-subcarpetas `renders/`, `videos/` y `technical/`) viven en esta misma carpeta
-local pero están **excluidas del repositorio** por el `.gitignore` (estrategia
-de lista blanca: se ignora todo salvo los archivos del sitio). El material de
-`technical/` nunca se publica.
+### Carpeta de origen vs. slug público
+
+En `scripts/projects.json` cada proyecto tiene dos identificadores: `folder`
+(la carpeta local con los originales, p. ej. `leyi-huang/`) y `slug` (el nombre
+público que aparece en URLs y assets, p. ej. `condado-gardens`). Así los
+nombres de clientes no aparecen en ninguna URL ni archivo publicado.
+
+### Qué se publica de cada carpeta de proyecto
+
+- `<carpeta>/renders/` (o imágenes en la raíz de la carpeta) → galería.
+- `<carpeta>/videos/` → recorridos (todos, o solo los listados en `videosKeep`).
+- `<carpeta>/docs/` → **lo único en PDF que se publica**: planos de 1 página se
+  muestran como imágenes en la sección "Planos"; PDFs multipágina se recomprimen
+  (97 MB → ~2.6 MB) y aparecen como tarjetas en "Documentos del proyecto". El
+  nombre del archivo se usa como etiqueta visible — ponles nombres presentables.
+- `<carpeta>/technical/` → **nunca se publica** (material interno).
+
+Las carpetas originales viven en esta misma carpeta local pero están
+**excluidas del repositorio** por el `.gitignore` (lista blanca: se ignora todo
+salvo los archivos del sitio).
 
 ## Requisitos
 
 - **Node.js** 18+ (build y videos)
-- **Python** 3.9+ con **Pillow** (`pip install Pillow`) (imágenes)
+- **Python** 3.9+ con **Pillow** y **PyMuPDF** (`pip install Pillow pymupdf`)
+  (imágenes y PDFs)
 - **ffmpeg** solo si vas a recomprimir videos: instálalo en el sistema
   o corre `npm install ffmpeg-static` en esta carpeta.
 
@@ -47,10 +64,12 @@ python scripts/optimize-images.py          # solo procesa lo nuevo
 python scripts/optimize-images.py --force  # regenera todo
 ```
 
-Lee `<slug>/renders/` (recursivo), redimensiona a máx. 1920px (galería) y
-800px (portada del grid), y guarda WebP calidad 80 + JPG de respaldo en
-`assets/img/<slug>/`. Resultado real: ~1.2 GB de PNG originales → **16 MB**
-(40–160 KB por imagen). También genera `assets/img/manifest.json`, que usa el build.
+Lee las imágenes de cada proyecto (recursivo), redimensiona a máx. 1920px
+(galería) y 800px (portada del grid), y guarda WebP calidad 80 + JPG de
+respaldo en `assets/img/<slug>/`. También procesa `<carpeta>/docs/` (planos →
+imágenes; PDFs multipágina → PDF recomprimido + miniatura), la foto de la
+página Estudio, y genera `assets/img/manifest.json`, que usa el build.
+Resultado real: ~1.2 GB de PNG originales → **~19 MB**.
 
 ### 2. Comprimir videos (solo proyectos con carpeta `videos/`)
 
@@ -60,10 +79,14 @@ node scripts/optimize-videos.js
 
 **Decisión tomada: los videos van comprimidos dentro del repo** (no YouTube/Vimeo).
 Motivo: son clips cortos (~9 s) cuyo peso venía del bitrate absurdo del render
-(57 Mbps). Recodificados en H.264 CRF 26 quedaron en 0.7–4.3 MB cada uno
-(302 MB → **11 MB** en total), muy por debajo de los límites de GitHub. Así el
-sitio no depende de servicios externos ni muestra branding de YouTube. Si algún
-día subes videos largos (>1 min), ahí sí conviene YouTube no listado + embed.
+(57 Mbps). Recodificados en H.264 CRF 26 quedan en 1–5 MB cada uno, muy por
+debajo de los límites de GitHub. Así el sitio no depende de servicios externos
+ni muestra branding de YouTube. Si algún día subes videos largos (>1 min), ahí
+sí conviene YouTube no listado + embed.
+
+Para publicar solo algunos clips de un proyecto, lista sus nombres de archivo
+originales en el campo `videosKeep` del proyecto en `scripts/projects.json`
+(así está configurado Versalles I, que publica 1 de sus 7 clips).
 
 ### 3. Generar las páginas
 
@@ -84,11 +107,12 @@ O simplemente abre `index.html` en el navegador (todo usa rutas relativas).
 
 ## Agregar un proyecto nuevo
 
-1. Crea la carpeta `<nuevo-slug>/renders/` con las imágenes (los planos o
-   material interno van en `<nuevo-slug>/technical/`, que nunca se publica).
-2. Añade el slug a `PROJECT_SLUGS` en `scripts/optimize-images.py` y una
-   entrada (título, categoría, descripción) en `scripts/projects.json`.
-   Si trae videos, añade el slug a `VIDEO_PROJECTS` en `scripts/optimize-videos.js`.
+1. Crea la carpeta del proyecto con sus imágenes en `renders/` (o directo en la
+   raíz de la carpeta). Material interno → `technical/` (nunca se publica);
+   PDFs que sí quieras mostrar (planos, cotizaciones) → `docs/`.
+2. Añade la entrada en `scripts/projects.json`: `slug` (nombre público),
+   `folder` (nombre de la carpeta), título, categoría y descripción.
+   Si trae videos y no quieres todos, usa `videosKeep`.
 3. Corre los pasos 1–3 de arriba. Listo.
 
 ## Publicar en GitHub Pages

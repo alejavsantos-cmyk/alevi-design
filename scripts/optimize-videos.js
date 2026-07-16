@@ -2,12 +2,13 @@
 /**
  * optimize-videos.js — Comprime los videos del portafolio para GitHub Pages.
  *
- * Los clips originales de D5 Render pesan 20–110 MB (bitrate ~57 Mbps). Este
- * script los recodifica en H.264 (CRF 26, 1080p máx., faststart) — quedan en
- * ~2–6 MB cada uno — y genera un póster JPG por video para el atributo
- * `poster` del reproductor.
+ * Lee scripts/projects.json: cada proyecto con carpeta <folder>/videos/ se
+ * procesa hacia assets/video/<slug>/NN.mp4 + NN-poster.jpg. Si el proyecto
+ * define "videosKeep" (lista de nombres de archivo originales), solo esos
+ * clips se publican; sin ese campo se publican todos.
  *
- * Salida: assets/video/<slug>/NN.mp4 + NN-poster.jpg
+ * Los clips originales de D5 Render pesan 20–110 MB (bitrate ~57 Mbps). Se
+ * recodifican en H.264 (CRF 26, 1080p máx., faststart) → ~1–5 MB cada uno.
  *
  * Uso:
  *   node scripts/optimize-videos.js            # salta lo ya generado
@@ -25,9 +26,7 @@ const path = require("node:path");
 
 const ROOT = path.resolve(__dirname, "..");
 const FORCE = process.argv.includes("--force");
-
-// Proyectos con carpeta videos/ — añade aquí si un proyecto nuevo trae videos.
-const VIDEO_PROJECTS = ["entrega-arianna"];
+const DATA = JSON.parse(fs.readFileSync(path.join(__dirname, "projects.json"), "utf8"));
 
 function findFfmpeg() {
   if (process.env.FFMPEG_PATH && fs.existsSync(process.env.FFMPEG_PATH)) {
@@ -51,19 +50,24 @@ function mb(file) {
   return (fs.statSync(file).size / 1024 / 1024).toFixed(1);
 }
 
-for (const slug of VIDEO_PROJECTS) {
-  const srcDir = path.join(ROOT, slug, "videos");
-  if (!fs.existsSync(srcDir)) {
-    console.warn(`[AVISO] ${slug}: no existe ${slug}/videos/, se omite.`);
-    continue;
-  }
+for (const project of DATA.projects) {
+  const { slug, folder, videosKeep } = project;
+  const srcDir = path.join(ROOT, folder, "videos");
+  if (!fs.existsSync(srcDir)) continue;
+
   const outDir = path.join(ROOT, "assets", "video", slug);
   fs.mkdirSync(outDir, { recursive: true });
 
-  const sources = fs
+  let sources = fs
     .readdirSync(srcDir)
     .filter((f) => f.toLowerCase().endsWith(".mp4"))
     .sort((a, b) => a.localeCompare(b, "es", { numeric: true }));
+
+  if (Array.isArray(videosKeep)) {
+    sources = sources.filter((f) => videosKeep.includes(f));
+    const missing = videosKeep.filter((f) => !sources.includes(f));
+    for (const m of missing) console.warn(`[AVISO] ${slug}: no se encontró "${m}" en ${folder}/videos/`);
+  }
 
   sources.forEach((file, i) => {
     const src = path.join(srcDir, file);
