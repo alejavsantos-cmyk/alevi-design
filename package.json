@@ -1,0 +1,12 @@
+{
+  "name": "alevi-design-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Portafolio web de ALEVI Design — Alejandra Santos, diseñadora de interiores",
+  "scripts": {
+    "optimize:img": "python scripts/optimize-images.py",
+    "optimize:video": "node scripts/optimize-videos.js",
+    "build": "node scripts/build.js",
+    "preview": "npx serve ."
+  }
+}

@@ -1,0 +1,29 @@
+# ============================================================
+# Al repositorio SOLO van los archivos del sitio web.
+# Las carpetas de proyecto con originales pesados (renders PNG
+# de 10–20 MB, videos de hasta 108 MB y material técnico) se
+# quedan en esta carpeta local pero NO se suben a GitHub.
+#
+# Estrategia: ignorar todo por defecto y permitir explícitamente
+# los archivos del sitio. Así, cuando agregues una carpeta de
+# proyecto nueva, queda excluida automáticamente.
+# ============================================================
+
+/*
+
+# Archivos del sitio (permitidos)
+!.gitignore
+!index.html
+!sitemap.xml
+!README.md
+!package.json
+!assets/
+!proyectos/
+!estudio/
+!contacto/
+!scripts/
+
+# Dentro de las carpetas permitidas, ignorar basura
+node_modules/
+Thumbs.db
+.DS_Store
