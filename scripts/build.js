@@ -88,15 +88,22 @@ function head({ title, description, rel, ogImage, canonical, bodyClass = "" }) {
   <link rel="icon" type="image/svg+xml" href="${rel}assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Italiana&family=Karla:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="${rel}assets/css/style.css">
   <script>document.documentElement.classList.add("js")</script>
 </head>
 <body${bodyClass ? ` class="${bodyClass}"` : ""}>
-<header class="site-header">
-  <a class="wordmark" href="${rel || "./"}">
-    <span class="wordmark-name">ALEVI DESIGN</span>
-    <span class="wordmark-sub">${esc(SITE.tagline)}</span>
+${header(rel)}
+<main>`;
+}
+
+/** Cabecera con el logo (negro sobre fondo claro, blanco sobre fotos). */
+function header(rel) {
+  return `<header class="site-header">
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <a class="wordmark" href="${rel || "./"}" aria-label="ALEVI Design, inicio">
+    <img class="logo logo-dark" src="${rel}assets/img/marca/logo-negro.png" alt="ALEVI Design" width="900" height="347">
+    <img class="logo logo-light" src="${rel}assets/img/marca/logo-blanco.png" alt="" width="900" height="347">
   </a>
   <nav class="site-nav" id="site-nav" aria-label="Navegación principal">
     <a href="${rel || "./"}#proyectos">Proyectos</a>
@@ -106,19 +113,18 @@ function head({ title, description, rel, ogImage, canonical, bodyClass = "" }) {
   <button class="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="site-nav">
     <span></span><span></span>
   </button>
-</header>
-<main>`;
+</header>`;
 }
 
 function cta(rel) {
   return `  <section class="cta-band">
     <div class="cta-inner reveal">
-      <p class="eyebrow">Tu espacio, el siguiente</p>
-      <h2 class="cta-title">¿Tienes un espacio <em>en mente?</em></h2>
-      <p class="cta-text">Cuéntame cómo quieres vivirlo. La primera conversación es para entenderte, no para venderte nada.</p>
+      <span class="cue-line-wrap" aria-hidden="true"><span class="cue-line"></span></span>
+      <h2 class="cta-title">¿Quieres cambiar algún espacio de tu casa?</h2>
+      <p class="cta-text">Escríbeme por WhatsApp o por correo y me cuentas qué tienes en mente.</p>
       <div class="cta-actions">
-        <a class="btn btn-light" href="${CONTACT.whatsapp}" target="_blank" rel="noopener">Escríbeme por WhatsApp</a>
-        <a class="btn btn-ghost-light" href="${rel}contacto/">Otras formas de contacto</a>
+        <a class="btn btn-light" href="${CONTACT.whatsapp}" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn btn-ghost-light" href="mailto:${CONTACT.email}">Correo</a>
       </div>
     </div>
   </section>`;
@@ -129,7 +135,7 @@ function foot(rel) {
   return `</main>
 <footer class="site-footer">
   <div class="footer-inner">
-    <p class="footer-brand">ALEVI DESIGN</p>
+    <img class="footer-logo" src="${rel}assets/img/marca/logo-blanco.png" alt="ALEVI Design" width="900" height="347" loading="lazy">
     <ul class="footer-links">
       <li><a href="${CONTACT.instagram}" target="_blank" rel="noopener">Instagram ${CONTACT.instagramHandle}</a></li>
       <li><a href="mailto:${CONTACT.email}">${CONTACT.email}</a></li>
@@ -155,7 +161,6 @@ function projectCard(p, idx) {
           ${m.photos && m.photos.length ? `<span class="card-badge">Construido</span>` : ""}
         </span>
         <span class="card-info">
-          <span class="card-num">${pad(idx + 1)}</span>
           <span class="card-text">
             <span class="card-title">${esc(p.title)}</span>
             <span class="card-meta">${esc(meta)}</span>
@@ -174,19 +179,19 @@ function builtFeature() {
   const photo = m.photos[p.builtPair.photo - 1];
   return `  <section class="built-feature" aria-labelledby="built-title">
     <div class="built-copy reveal">
-      <p class="eyebrow">Del render a la realidad</p>
-      <h2 id="built-title" class="section-title">Lo que diseño, <em>se construye.</em></h2>
-      <p>Un render bonito es fácil. Lo difícil es que la obra termine igual. Este cuarto de niñas en ${esc(p.location || "Panamá")} se documentó con planos de mobiliario, iluminación y revestimientos, y así quedó.</p>
-      <a class="text-link" href="proyectos/${p.slug}/#obra">Ver el proyecto construido →</a>
+      <h2 id="built-title" class="section-title">Del render a la obra</h2>
+      <p>Entre el render y la obra terminada hay un trabajo que casi no se ve, y me encargo de las dos partes. Cuando el cliente aprueba el diseño, preparo los planos de mobiliario, iluminación y revestimientos, reviso materiales y medidas con el taller y visito la obra para comprobar los acabados.</p>
+      <p>Este cuarto de niñas en ${esc((p.location || "Panamá").split(",")[0])} pasó por ese proceso: el render aprobado y el cuarto ya construido.</p>
+      <a class="text-link" href="proyectos/${p.slug}/#obra">Ver el proyecto completo →</a>
     </div>
     <div class="built-pair">
       <figure class="built-fig reveal">
         ${pic(img, render, `${p.title}: render del cuarto de niñas`)}
-        <figcaption><span>01</span> Render</figcaption>
+        <figcaption>Render</figcaption>
       </figure>
       <figure class="built-fig built-fig-offset reveal">
         ${pic(img, photo, `${p.title}: foto real del cuarto de niñas terminado`)}
-        <figcaption><span>02</span> Obra terminada</figcaption>
+        <figcaption>Terminado</figcaption>
       </figure>
     </div>
   </section>`;
@@ -197,12 +202,9 @@ function buildIndex() {
   const heroM = MANIFEST[heroP.slug];
   const heroImg = heroM.images[(SITE.hero?.index || 1) - 1];
   const heroBase = `assets/img/${heroP.slug}`;
-  const nCountries = new Set(
-    PROJECTS.map((p) => (p.location || "Panamá").split(",").pop().trim()).map((c) => (c === "Florida" ? "EE. UU." : c))
-  ).size;
 
   const html = `${head({
-    title: `${SITE.name} · Diseño de Interiores en Panamá`,
+    title: `${SITE.name} · Diseño de interiores`,
     description: SITE.description,
     rel: "",
     ogImage: `${heroBase}/${heroImg.jpg}`,
@@ -214,35 +216,32 @@ function buildIndex() {
       ${pic(heroBase, heroImg, `${heroP.title}: sala de doble altura diseñada por ALEVI Design`, { loading: "eager", sizes: false, fetchpriority: "high" })}
     </div>
     <div class="hero-content">
-      <p class="eyebrow eyebrow-light hero-anim" style="--d:.1s">Estudio de diseño de interiores</p>
-      <h1 class="hero-title hero-anim" style="--d:.25s">Espacios que se sienten<br><em>como volver a casa.</em></h1>
-      <p class="hero-sub hero-anim" style="--d:.45s">Residencial y comercial en Panamá y Miami. Del concepto a la obra terminada.</p>
-      <div class="hero-actions hero-anim" style="--d:.6s">
+      <h1 class="hero-title hero-anim" style="--d:.15s">Donde el diseño encuentra su esencia.</h1>
+      <p class="hero-sub hero-anim" style="--d:.35s">Diseño de interiores residencial y comercial, del primer render a la obra terminada. Estudio en Panamá, proyectos en cualquier país.</p>
+      <div class="hero-actions hero-anim" style="--d:.5s">
         <a class="btn btn-light" href="#proyectos">Ver proyectos</a>
-        <a class="btn btn-ghost-light" href="contacto/">Agenda una consulta</a>
+        <a class="btn btn-ghost-light" href="contacto/">Escríbeme</a>
       </div>
     </div>
     <a class="hero-caption" href="proyectos/${heroP.slug}/">
-      <span>En portada</span> ${esc(heroP.title)}${heroP.location ? `, ${esc(heroP.location)}` : ""}
+      <span>Foto:</span> ${esc(heroP.title)}${heroP.location ? `, ${esc(heroP.location)}` : ""}
     </a>
     <a class="scroll-cue" href="#manifiesto" aria-label="Bajar al contenido"><span></span></a>
   </section>
 
   <section class="manifesto" id="manifiesto">
-    <p class="manifesto-text reveal">Diseñar no es decorar: es <em>traducir cómo quieres vivir.</em> Cada proyecto empieza con una conversación y termina con planos que cualquier taller puede construir.</p>
-    <dl class="stats">
-      <div class="stat reveal"><dt>Proyectos</dt><dd>${PROJECTS.length}</dd></div>
-      <div class="stat reveal"><dt>Países</dt><dd>${nCountries}</dd></div>
-      <div class="stat reveal"><dt>Entregables</dt><dd>Render · Planos · Obra</dd></div>
-    </dl>
+    <div class="manifesto-inner">
+      <h2 class="manifesto-title reveal">Primero, escucharte</h2>
+      <p class="manifesto-text reveal">Antes de dibujar, te pregunto cómo usas tu casa: qué te molesta hoy, dónde te sientas al llegar, qué guardas y dónde. Con esas respuestas armo la distribución y los planos, y con esos planos cualquier taller puede construir lo que diseñamos.</p>
+    </div>
   </section>
 
 ${builtFeature()}
 
   <section class="projects" id="proyectos" aria-labelledby="proyectos-title">
     <div class="section-head reveal">
-      <p class="eyebrow">Portafolio</p>
-      <h2 id="proyectos-title" class="section-title">Proyectos <em>seleccionados</em></h2>
+      <h2 id="proyectos-title" class="section-title">Proyectos</h2>
+      <p class="section-lead">Residenciales y comerciales, de 2024 a hoy.</p>
     </div>
     <div class="project-grid">
 ${PROJECTS.map(projectCard).join("\n")}
@@ -280,9 +279,8 @@ function buildProject(p, idx) {
   const photosSection = (m.photos || []).length
     ? `    <section class="photos-section" id="obra" aria-labelledby="obra-title">
       <div class="section-head reveal">
-        <p class="eyebrow">Proyecto construido</p>
-        <h2 id="obra-title" class="section-title">Así <em>quedó.</em></h2>
-        <p class="section-lead">Fotos reales de la obra terminada. Compáralas con los renders de arriba.</p>
+        <h2 id="obra-title" class="section-title">Así quedó</h2>
+        <p class="section-lead">Fotos del proyecto ya construido. Puedes compararlas con los renders de arriba.</p>
       </div>
       <div class="gallery">
 ${m.photos.map((ph, i) => figure(ph, `${p.title}, foto real de la obra terminada ${i + 1}`)).join("\n")}
@@ -293,7 +291,6 @@ ${m.photos.map((ph, i) => figure(ph, `${p.title}, foto real de la obra terminada
   const plansSection = (m.plans || []).length
     ? `    <section class="plans-section" aria-labelledby="planos-title">
       <div class="section-head reveal">
-        <p class="eyebrow">Documentación técnica</p>
         <h2 id="planos-title" class="section-title">Planos</h2>
       </div>
       <div class="gallery gallery-plans">
@@ -305,8 +302,8 @@ ${m.plans.map((pl) => figure(pl, `${p.title}, ${pl.label}`, "", pl.label)).join(
   const docsSection = (m.docs || []).length
     ? `    <section class="docs-section" aria-labelledby="docs-title">
       <div class="section-head reveal">
-        <p class="eyebrow">Entregables</p>
-        <h2 id="docs-title" class="section-title">Documentos del proyecto</h2>
+        <h2 id="docs-title" class="section-title">Documentos</h2>
+        <p class="section-lead">Lo que recibió el cliente. Se abren en PDF.</p>
       </div>
       <div class="doc-grid">
 ${m.docs
@@ -325,7 +322,6 @@ ${m.docs
   const videoSection = vids.length
     ? `    <section class="video-section" aria-labelledby="video-title">
       <div class="section-head reveal">
-        <p class="eyebrow">En movimiento</p>
         <h2 id="video-title" class="section-title">${vids.length > 1 ? "Recorridos" : "Recorrido"}</h2>
       </div>
       <div class="video-grid">
@@ -349,7 +345,7 @@ ${vids
       "Renders",
       (m.plans || []).length && "planos",
       (m.docs || []).length && "shopping list",
-      (m.photos || []).length && "obra construida",
+      (m.photos || []).length && "fotos de la obra",
       vids.length && "recorrido",
     ].filter(Boolean).join(", ")],
   ].filter(([, v]) => v);
@@ -368,8 +364,8 @@ ${vids
         ${pic(img, hero, `${p.title}, imagen principal del proyecto`, { loading: "eager", sizes: false, fetchpriority: "high" })}
       </div>
       <div class="project-hero-content">
-        <p class="eyebrow eyebrow-light hero-anim" style="--d:.1s">Proyecto ${pad(idx + 1)} / ${pad(PROJECTS.length)}</p>
-        <h1 class="project-title hero-anim" style="--d:.25s">${esc(p.title)}</h1>
+        <h1 class="project-title hero-anim" style="--d:.15s">${esc(p.title)}</h1>
+        <p class="project-place hero-anim" style="--d:.3s">${esc(p.location || "Panamá")}</p>
       </div>
     </header>
 
@@ -392,7 +388,7 @@ ${docsSection}
   <a class="next-project" href="${rel}proyectos/${next.slug}/">
     <span class="next-media">${pic(`${rel}assets/img/${next.slug}`, nextM.cover, "", { sizes: false })}</span>
     <span class="next-content">
-      <span class="eyebrow eyebrow-light">Siguiente proyecto</span>
+      <span class="cue-line-wrap eyebrow eyebrow-light"><span class="cue-line" aria-hidden="true"></span>Siguiente proyecto</span>
       <span class="next-title">${esc(next.title)} <span aria-hidden="true">→</span></span>
     </span>
   </a>
@@ -421,11 +417,13 @@ function syncStaticPages() {
     if (!fs.existsSync(file)) continue;
     let html = fs.readFileSync(file, "utf8");
     const rel = "../";
+    // Cabecera con logo
+    html = html.replace(/<header class="site-header">[\s\S]*?<\/header>/, header(rel));
     // Pie: todo desde </main> hasta el final
     html = html.replace(/<\/main>[\s\S]*$/, foot(rel));
     // Fuentes y clase js, igual que en las páginas generadas
     html = html.replace(/<link href="https:\/\/fonts\.googleapis\.com\/css2[^"]*" rel="stylesheet">/,
-      `<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">`);
+      `<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Karla:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">`);
     if (!html.includes('classList.add("js")')) {
       html = html.replace("</head>", `  <script>document.documentElement.classList.add("js")</script>\n</head>`);
     }

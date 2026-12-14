@@ -8,15 +8,17 @@
   --color-bg: #f6f3ee;          /* lino cálido */
   --color-surface: #ece7df;     /* lino un tono más profundo */
   --color-text: #1c1a17;        /* casi negro cálido */
-  --color-gray: #7d776e;        /* gris piedra (subtítulos, metadatos) */
+  --color-gray: #5f5a53;        /* gris piedra (subtítulos, metadatos); 6:1 sobre el fondo */
+  --color-band: #e7dcd9;        /* rosa empolvado del logo: franjas de texto */
+  --color-plum: #474349;        /* carbón-ciruela del logo */
   --color-gray-light: #ddd7cd;  /* líneas */
   --color-accent: #a0764f;      /* terracota / madera */
   --color-dark: #24211d;        /* bloques oscuros (CTA, pie) */
   --color-on-dark: #f3eee6;
 
   /* Tipografía */
-  --font-serif: "Playfair Display", Georgia, serif;
-  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-serif: "Italiana", "Didot", Georgia, serif;   /* títulos */
+  --font-sans: "Karla", system-ui, -apple-system, sans-serif;  /* texto */
 
   /* Ritmo */
   --space: clamp(1.25rem, 3vw, 2.5rem);
@@ -31,7 +33,7 @@ html { scroll-behavior: smooth; }
 
 body {
   font-family: var(--font-sans);
-  font-weight: 300;
+  font-weight: 400;
   background: var(--color-bg);
   color: var(--color-text);
   line-height: 1.65;
@@ -45,7 +47,7 @@ picture { display: block; }
 
 a { color: inherit; text-decoration: none; }
 
-em { font-style: italic; }
+em { font-style: normal; } /* Italiana no tiene cursiva: el énfasis va con color */
 
 .visually-hidden {
   position: absolute;
@@ -77,7 +79,7 @@ em { font-style: italic; }
   font-weight: 400;
   font-size: clamp(2.1rem, 5vw, 3.75rem);
   line-height: 1.08;
-  letter-spacing: -0.01em;
+  letter-spacing: 0.01em;
 }
 
 .section-title em { color: var(--color-accent); }
@@ -167,7 +169,13 @@ em { font-style: italic; }
   color: #fff;
 }
 
-.wordmark { display: flex; flex-direction: column; gap: 0.35rem; }
+.wordmark { display: block; line-height: 0; }
+
+.wordmark .logo { height: clamp(46px, 5.5vw, 64px); width: auto; }
+
+.logo-light { display: none; }
+.home .logo-dark, .project-page .logo-dark { display: none; }
+.home .logo-light, .project-page .logo-light { display: block; }
 
 .wordmark-name {
   font-family: var(--font-serif);
@@ -277,7 +285,7 @@ em { font-style: italic; }
   font-weight: 400;
   font-size: clamp(2.6rem, 7.2vw, 6.25rem);
   line-height: 1.02;
-  letter-spacing: -0.015em;
+  letter-spacing: 0.01em;
   max-width: 15ch;
   text-wrap: balance;
 }
@@ -333,19 +341,40 @@ em { font-style: italic; }
 
 /* ---------- Manifiesto + cifras ---------- */
 
+/* Franja rosa del logo. Italiana es fina y solo funciona grande, así que
+   los párrafos van en Karla, más grandes y oscuros, sobre esta franja. */
 .manifesto {
+  background: var(--color-band);
+  padding: clamp(3.5rem, 8vw, 6rem) var(--space);
+}
+
+.manifesto-inner {
   max-width: var(--max-width);
   margin: 0 auto;
-  padding: var(--section) var(--space) calc(var(--section) * 0.7);
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  gap: clamp(1.5rem, 5vw, 5rem);
+  align-items: start;
+}
+
+.manifesto-title {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  line-height: 1.1;
+  color: var(--color-plum);
 }
 
 .manifesto-text {
-  font-family: var(--font-serif);
-  font-weight: 400;
-  font-size: clamp(1.6rem, 3.6vw, 3rem);
-  line-height: 1.25;
-  max-width: 24ch;
-  text-wrap: balance;
+  font-size: clamp(1.1rem, 1.6vw, 1.35rem);
+  line-height: 1.65;
+  color: var(--color-plum);
+  max-width: 52ch;
+  text-wrap: pretty;
+}
+
+@media (max-width: 720px) {
+  .manifesto-inner { grid-template-columns: 1fr; }
 }
 
 .manifesto-text em { color: var(--color-accent); }
@@ -469,7 +498,7 @@ em { font-style: italic; }
 
 .card-info {
   display: grid;
-  grid-template-columns: auto 1fr auto;
+  grid-template-columns: 1fr auto;
   align-items: baseline;
   gap: 1rem;
   padding-top: 1.1rem;
@@ -485,7 +514,7 @@ em { font-style: italic; }
 
 .card-title {
   font-family: var(--font-serif);
-  font-size: clamp(1.25rem, 2vw, 1.6rem);
+  font-size: clamp(1.5rem, 2.2vw, 1.9rem);
   line-height: 1.2;
 }
 
@@ -519,12 +548,15 @@ em { font-style: italic; }
 
 .cta-band .eyebrow { color: #c99a6d; }
 
+.cta-inner > .cue-line-wrap { margin-bottom: 2.25rem; }
+.cta-inner > .cue-line-wrap .cue-line { width: 7rem; }
+
 .cta-title {
   font-family: var(--font-serif);
   font-weight: 400;
   font-size: clamp(2.3rem, 6.5vw, 5.5rem);
   line-height: 1.02;
-  letter-spacing: -0.015em;
+  letter-spacing: 0.01em;
 }
 
 .cta-title em { color: #e6c7a4; }
@@ -533,14 +565,134 @@ em { font-style: italic; }
 
 .cta-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2.25rem; }
 
+/* ---------- Líneas en movimiento ----------
+   Un solo lenguaje para todo el sitio: una línea fina con un destello que
+   la recorre (como la guía de scroll del hero). Son decorativas: si el
+   usuario pide menos movimiento, quedan quietas. */
+
+@keyframes cue-x {
+  0% { transform: translateX(-100%); }
+  60%, 100% { transform: translateX(100%); }
+}
+
+/* Barra de progreso de lectura, arriba de todo */
+.scroll-progress {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 50;
+  height: 2px;
+  background: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+}
+
+/* Línea que se dibuja bajo cada título de sección al aparecer */
+.section-head .section-title::after {
+  content: "";
+  display: block;
+  width: 4.5rem;
+  height: 1px;
+  margin-top: 1.25rem;
+  background: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1.6s var(--ease) 0.25s;
+}
+
+.section-head.is-visible .section-title::after,
+html:not(.js) .section-head .section-title::after { transform: scaleX(1); }
+
+/* Línea horizontal con destello que corre en bucle */
+.cue-line {
+  position: relative;
+  display: block;
+  width: 5.5rem;
+  height: 1px;
+  overflow: hidden;
+  background: currentColor;
+  opacity: 0.35;
+}
+
+.cue-line::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  opacity: 1;
+  animation: cue-x 2.8s var(--ease) infinite;
+}
+
+.cue-line-wrap { display: flex; align-items: center; gap: 1rem; }
+.cue-line-wrap .cue-line { opacity: 1; background: rgba(255, 255, 255, 0.3); }
+.cue-line-wrap .cue-line::after { background: #fff; }
+
+/* Línea vertical entre el render y la foto: de una imagen a la otra */
+.built-pair { position: relative; }
+
+.built-pair::before {
+  content: "";
+  position: absolute;
+  top: 8%;
+  bottom: 8%;
+  left: 50%;
+  width: 1px;
+  background: var(--color-gray-light);
+}
+
+.built-pair::after {
+  content: "";
+  position: absolute;
+  top: 8%;
+  left: 50%;
+  width: 1px;
+  height: 18%;
+  background: var(--color-accent);
+  animation: travel-y 3.2s var(--ease) infinite;
+}
+
+@keyframes travel-y {
+  0% { transform: translateY(0); opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { transform: translateY(380%); opacity: 0; }
+}
+
+/* Tarjetas de proyecto: una línea se dibuja bajo el título al pasar el mouse */
+.card-title { position: relative; display: inline-block; justify-self: start; }
+
+.card-title::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: -0.2rem;
+  height: 1px;
+  background: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.7s var(--ease);
+}
+
+.project-card:hover .card-title::after,
+.project-card:focus-visible .card-title::after { transform: scaleX(1); transform-origin: left; }
+
+/* Imágenes de la galería: una cortina fina las descubre al aparecer */
+.js .gallery-item.reveal a { clip-path: inset(0 0 100% 0); transition: clip-path 1.3s var(--ease); }
+.js .gallery-item.reveal.is-visible a { clip-path: inset(0 0 0 0); }
+
 /* ---------- Página de proyecto ---------- */
+
+.project-place {
+  margin-top: 1rem;
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.85);
+}
 
 .project-title {
   font-family: var(--font-serif);
   font-weight: 400;
   font-size: clamp(2.5rem, 7vw, 6rem);
   line-height: 1.02;
-  letter-spacing: -0.015em;
+  letter-spacing: 0.01em;
   max-width: 16ch;
   text-wrap: balance;
 }
@@ -563,11 +715,24 @@ em { font-style: italic; }
   padding-bottom: clamp(3rem, 7vw, 5.5rem);
 }
 
-.project-description {
-  font-family: var(--font-serif);
-  font-size: clamp(1.3rem, 2.4vw, 1.95rem);
-  line-height: 1.38;
+/* La introducción del proyecto va sobre una franja rosa de borde a borde */
+.project-intro {
+  background: var(--color-band);
+  box-shadow: 0 0 0 100vmax var(--color-band);
+  clip-path: inset(0 -100vmax);
+  margin-bottom: clamp(3rem, 6vw, 5rem);
 }
+
+.project-description {
+  font-size: clamp(1.1rem, 1.6vw, 1.3rem);
+  line-height: 1.7;
+  color: var(--color-plum);
+  max-width: 56ch;
+  text-wrap: pretty;
+}
+
+.project-intro .project-facts { border-top-color: rgba(71, 67, 73, 0.2); }
+.project-intro .project-facts div { border-bottom-color: rgba(71, 67, 73, 0.2); }
 
 .project-facts { border-top: 1px solid var(--color-gray-light); }
 
@@ -683,8 +848,8 @@ em { font-style: italic; }
 .doc-card:hover img { transform: scale(1.04); }
 
 .doc-label {
-  font-family: var(--font-serif);
-  font-size: 1.1rem;
+  font-weight: 500;
+  font-size: 1rem;
   margin-top: 0.6rem;
   transition: color 0.3s ease;
 }
@@ -805,7 +970,7 @@ em { font-style: italic; }
   font-weight: 400;
   font-size: clamp(2.6rem, 7vw, 5rem);
   line-height: 1.05;
-  letter-spacing: -0.015em;
+  letter-spacing: 0.01em;
   margin-bottom: calc(var(--space) * 1.4);
 }
 
@@ -845,7 +1010,7 @@ em { font-style: italic; }
 
 .service-name {
   font-family: var(--font-serif);
-  font-size: 1.25rem;
+  font-size: 1.7rem;
 }
 
 .service-desc { color: var(--color-gray); font-size: 0.94rem; }
@@ -900,12 +1065,7 @@ em { font-style: italic; }
   text-transform: uppercase;
 }
 
-.footer-brand {
-  font-family: var(--font-serif);
-  font-size: 1rem;
-  letter-spacing: 0.28em;
-  color: var(--color-on-dark);
-}
+.footer-logo { width: 110px; height: auto; opacity: 0.9; }
 
 .footer-links { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; }
 
@@ -979,5 +1139,9 @@ em { font-style: italic; }
     transition: none !important;
   }
   .js .reveal { opacity: 1; transform: none; }
+  .js .gallery-item.reveal a { clip-path: none; }
+  .section-head .section-title::after { transform: scaleX(1); }
+  .built-pair::after { display: none; }
+  .scroll-progress { display: none; }
   html { scroll-behavior: auto; }
 }

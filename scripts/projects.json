@@ -2,7 +2,7 @@
   "site": {
     "name": "ALEVI DESIGN",
     "tagline": "Alejandra Santos · Diseñadora de Interiores",
-    "description": "Portafolio de ALEVI Design, estudio de diseño de interiores de Alejandra Santos. Proyectos residenciales y comerciales en Panamá y Miami.",
+    "description": "ALEVI Design es el estudio de diseño de interiores de Alejandra Santos. Trabaja desde Panamá con clientes de cualquier país, en persona o a distancia.",
     "url": "https://alejavsantos-cmyk.github.io/alevi-design",
     "hero": {
       "slug": "doble-altura-san-francisco",
@@ -13,11 +13,11 @@
     {
       "slug": "doble-altura-san-francisco",
       "folder": "doble-altura-san-francisco",
-      "title": "Luz en Doble Altura",
+      "title": "Luz en doble altura",
       "location": "San Francisco, Panamá",
       "category": "Residencial",
       "scope": "Sala, den y hall de escaleras",
-      "description": "Una sala de doble altura donde la luz manda. Paneles de madera, una escalera flotante y piezas curvas en terracota que hacen que un espacio enorme se sienta cálido y cercano.",
+      "description": "Una sala con doble altura y mucha luz natural. Usé paneles de madera, una escalera flotante y poltronas curvas color terracota para que un espacio tan alto se sintiera cálido.",
       "coverIndex": 2
     },
     {
@@ -27,14 +27,14 @@
       "location": "Miami, Florida",
       "category": "Residencial",
       "scope": "Sala, comedor y suite principal",
-      "description": "Sala, comedor y suite principal bajo un techo de madera inclinado. Una paleta de lino, roble claro y verdes suaves, con chimenea en la habitación y la piscina siempre a la vista."
+      "description": "Sala, comedor y cuarto principal en una casa de Miami con techo de madera inclinado. Trabajé con tonos lino, roble claro y verdes suaves. El cuarto tiene chimenea y desde la sala se ve la piscina."
     },
     {
       "slug": "margarita-colon",
       "folder": "margarita-colon",
       "title": "Margarita, Colón",
       "category": "Residencial",
-      "description": "Baños y habitaciones infantiles rediseñados para una familia. Espacios con color y orden, pensados para crecer con los niños. Este ya está construido: al final verás cómo quedó en la vida real.",
+      "description": "Rediseñé los baños y los cuartos de los niños de esta familia. Quería espacios ordenados y con color, que les sirvan mientras crecen. Este ya está construido y al final están las fotos de cómo quedó.",
       "built": true,
       "location": "Colón, Panamá",
       "scope": "Baños y habitaciones infantiles",
@@ -46,18 +46,18 @@
     {
       "slug": "planta-alta-colon",
       "folder": "planta-alta-colon",
-      "title": "Cuatro Habitaciones, Una Familia",
+      "title": "Habitaciones en familia",
       "location": "Colón, Panamá",
       "category": "Residencial",
       "scope": "Planta alta completa",
-      "description": "La planta alta de una casa familiar, resuelta de punta a punta: suite principal con walk-in closet y vanity, tres recámaras con personalidad propia y el hall de escaleras. Con planos eléctricos, de iluminación y alzados."
+      "description": "Toda la planta alta de una casa familiar: el cuarto principal con walk-in closet y vanity, tres recámaras distintas entre sí y el hall de la escalera. Incluye los planos eléctricos, de iluminación y los alzados."
     },
     {
       "slug": "condado-gardens",
       "folder": "condado-gardens",
       "title": "Condado Gardens",
       "category": "Residencial",
-      "description": "Diseño integral de sala, comedor y habitaciones. Un apartamento pensado para el día a día de la familia.",
+      "description": "Sala, comedor y habitaciones de un apartamento familiar, diseñados para el uso de todos los días.",
       "scope": "Sala, comedor y habitaciones"
     },
     {
@@ -65,7 +65,7 @@
       "folder": "versalles-i",
       "title": "Versalles I",
       "category": "Residencial",
-      "description": "Sala, comedor y den en madera y luz cálida. Un espacio hecho para vivir en calma.",
+      "description": "Sala, comedor y den con mucha madera y luz cálida. Una casa tranquila para vivir.",
       "videosKeep": [
         "D5_Clip 7_20240904_231045.mp4"
       ],
@@ -74,18 +74,18 @@
     {
       "slug": "renovacion-cocina",
       "folder": "renovacion-cocina",
-      "title": "Renovación de Cocina",
+      "title": "Renovación de cocina",
       "category": "Residencial",
-      "description": "Renovación completa de una cocina. Mármol, herrajes en cobre y una isla central donde pasa la vida.",
+      "description": "Renové la cocina completa con mármol, herrajes en cobre y una isla al centro, que es donde la familia termina pasando el día.",
       "coverIndex": 3,
       "scope": "Cocina completa"
     },
     {
       "slug": "ph-albatross",
       "folder": "ph-albatross",
-      "title": "Habitación Principal PH Albatross",
+      "title": "Habitación principal PH Albatross",
       "category": "Residencial",
-      "description": "El cuarto principal de un penthouse, convertido en refugio. Luz suave, textiles y mobiliario hecho a medida.",
+      "description": "El cuarto principal de un penthouse. Luz suave, textiles y muebles hechos a medida para descansar.",
       "scope": "Habitación principal"
     },
     {
@@ -93,7 +93,7 @@
       "folder": "clinica-campo-limberg",
       "title": "Clínica Campo Limberg",
       "category": "Comercial / Salud",
-      "description": "Una clínica que no se siente clínica. Interiores cálidos y funcionales para pacientes y equipo médico.",
+      "description": "Una clínica médica con interiores cálidos, pensada para que los pacientes esperen tranquilos y el equipo trabaje cómodo.",
       "scope": "Clínica médica"
     },
     {
@@ -101,7 +101,7 @@
       "folder": "clinica-santiago-medicdent",
       "title": "Clínica Santiago Medicdent",
       "category": "Comercial / Salud",
-      "description": "Interiorismo para una clínica dental en Santiago. Recepción y áreas de atención que transmiten confianza.",
+      "description": "Clínica dental en Santiago. Diseñé la recepción y las áreas de atención para que el paciente llegue y se sienta en confianza.",
       "scope": "Clínica dental",
       "location": "Santiago, Panamá"
     },
@@ -110,7 +110,7 @@
       "folder": "villa-navona",
       "title": "Villa Navona",
       "category": "Residencial",
-      "description": "Propuesta de interiorismo y mobiliario a medida para una villa residencial.",
+      "description": "Propuesta de interiorismo y muebles a medida para una villa.",
       "scope": "Mobiliario a medida"
     }
   ]

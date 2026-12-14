@@ -33,6 +33,22 @@
     reveals.forEach(function (el) { el.classList.add("is-visible"); });
   }
 
+  /* ---------- Barra de progreso de lectura ---------- */
+
+  var bar = document.querySelector(".scroll-progress");
+  if (bar) {
+    var ticking = false;
+    var update = function () {
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.transform = "scaleX(" + (max > 0 ? Math.min(window.scrollY / max, 1) : 0) + ")";
+      ticking = false;
+    };
+    window.addEventListener("scroll", function () {
+      if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
+    }, { passive: true });
+    update();
+  }
+
   /* ---------- Lightbox (páginas de proyecto) ---------- */
 
   var lightbox = document.getElementById("lightbox");
