@@ -32,10 +32,11 @@ Requisitos: pip install Pillow pymupdf
 
 import io
 import json
+import re
 import sys
 from pathlib import Path
 
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageOps
 
 try:
     import fitz  # PyMuPDF — solo necesario si hay carpetas docs/
@@ -47,7 +48,7 @@ OUT_IMG = ROOT / "assets" / "img"
 OUT_DOCS = ROOT / "assets" / "docs"
 
 # Foto de la página Estudio (fuera del repo; se copia optimizada a assets/)
-ESTUDIO_PHOTO = ROOT.parent / "ALEVI DESIGN" / "ARCHIVOS MARCA" / "FOTO ALEJANDRA.jpeg"
+ESTUDIO_PHOTO = ROOT.parent.parent / "01 ALEVI DESIGN" / "03 MARCA" / "FOTOS Y FIRMA" / "FOTO ALEJANDRA.jpeg"
 
 GALLERY_MAX_W = 1920
 COVER_MAX_W = 800
@@ -64,6 +65,16 @@ def load_projects() -> list[dict]:
     return data["projects"]
 
 
+def load_redactions() -> dict:
+    """Nombres de clientes a censurar, por slug. Viven en scripts/redact.local.json,
+    que está en .gitignore: así los nombres nunca llegan al repositorio público."""
+    f = ROOT / "scripts" / "redact.local.json"
+    if not f.exists():
+        print("[AVISO] No existe scripts/redact.local.json: los PDF se publican sin censura.")
+        return {}
+    return json.loads(f.read_text(encoding="utf-8"))
+
+
 def collect_sources(folder: Path) -> list[Path]:
     """Imágenes de <folder>/renders/ (recursivo) o de la raíz de <folder>/."""
     renders = folder / "renders"
@@ -74,6 +85,17 @@ def collect_sources(folder: Path) -> list[Path]:
         files = [p for p in folder.iterdir() if p.is_file() and p.suffix.lower() in VALID_EXT]
         base = folder
     return sorted(files, key=lambda p: str(p.relative_to(base)).lower())
+
+
+def open_image(path: Path) -> Image.Image:
+    """Abre una imagen respetando la orientación EXIF (fotos de celular/cámara)."""
+    im = Image.open(path)
+    return ImageOps.exif_transpose(im)
+
+
+def clean_label(stem: str) -> str:
+    """Quita el prefijo numérico de orden ("1 Planta..." → "Planta...")."""
+    return re.sub(r"^\d+[\s._-]+", "", stem)
 
 
 def needs_build(src: Path, dest: Path) -> bool:
@@ -107,6 +129,30 @@ def kb(path: Path) -> int:
     return round(path.stat().st_size / 1024)
 
 
+def surrounding_color(img: Image.Image, box: list[float]) -> tuple:
+    """Color más común justo afuera del rectángulo: así la censura se funde con
+    el fondo (blanco en planos, gris oscuro en cabeceras de presentaciones)."""
+    from collections import Counter
+    x0, y0, x1, y1 = (round(v) for v in box)
+    w, h = img.size
+    px = img.convert("RGB").load()
+    samples = []
+    for x in range(max(0, x0 - 4), min(w, x1 + 5), 2):
+        for y in (y0 - 4, y1 + 4):
+            if 0 <= y < h:
+                samples.append(px[x, y])
+    for y in range(max(0, y0), min(h, y1 + 1), 2):
+        for x in (x0 - 4, x1 + 4):
+            if 0 <= x < w:
+                samples.append(px[x, y])
+    if not samples:
+        return (255, 255, 255)
+    # Cuantizar para que el antialiasing no reparta el voto
+    q = Counter((r // 8, g // 8, b // 8) for r, g, b in samples).most_common(1)[0][0]
+    match = [c for c in samples if (c[0] // 8, c[1] // 8, c[2] // 8) == q]
+    return tuple(sum(c[i] for c in match) // len(match) for i in range(3))
+
+
 def pdf_page_image(page, max_w: int, redact_terms: list[str] | None = None) -> Image.Image:
     """Renderiza una página de PDF como imagen PIL al ancho máximo dado.
 
@@ -127,10 +173,8 @@ def pdf_page_image(page, max_w: int, redact_terms: list[str] | None = None) -> I
                 # search_for devuelve coordenadas sin rotar; llevarlas al
                 # espacio visual de la página (páginas CAD suelen venir rotadas)
                 rr = r * page.rotation_matrix
-                draw.rectangle(
-                    [rr.x0 * zoom - pad_x, rr.y0 * zoom - pad_y, rr.x1 * zoom + pad_x, rr.y1 * zoom + pad_y],
-                    fill="white",
-                )
+                box = [rr.x0 * zoom - pad_x, rr.y0 * zoom - pad_y, rr.x1 * zoom + pad_x, rr.y1 * zoom + pad_y]
+                draw.rectangle(box, fill=surrounding_color(img, box))
     return img
 
 
@@ -147,7 +191,7 @@ def process_docs(folder: Path, slug: str, redact_terms: list[str]) -> tuple[list
     pdfs = sorted(docs_dir.glob("*.pdf"), key=lambda p: p.name.lower())
     plan_n = doc_n = 0
     for pdf_path in pdfs:
-        label = pdf_path.stem
+        label = clean_label(pdf_path.stem)
         with fitz.open(pdf_path) as pdf:
             if pdf.page_count == 1:
                 # Plano → imagen de galería
@@ -192,6 +236,27 @@ def process_docs(folder: Path, slug: str, redact_terms: list[str]) -> tuple[list
     return plans, docs
 
 
+def process_photos(folder: Path, slug: str) -> list:
+    """Fotos reales del proyecto construido: <folder>/fotos/ → foto-NN.webp/.jpg."""
+    fotos_dir = folder / "fotos"
+    if not fotos_dir.is_dir():
+        return []
+    out = []
+    srcs = sorted(p for p in fotos_dir.iterdir() if p.suffix.lower() in VALID_EXT)
+    for i, src in enumerate(srcs, start=1):
+        base = OUT_IMG / slug / f"foto-{i:02d}"
+        entry = {"webp": f"{base.stem}.webp", "jpg": f"{base.stem}.jpg"}
+        if needs_build(src, base.with_suffix(".webp")):
+            with open_image(src) as im:
+                entry.update(save_pair(resize_to_width(im, GALLERY_MAX_W), base))
+            print(f"  {slug}/{base.stem}.webp  {kb(base.with_suffix('.webp'))} KB")
+        else:
+            with Image.open(base.with_suffix(".webp")) as im:
+                entry.update({"w": im.width, "h": im.height})
+        out.append(entry)
+    return out
+
+
 def process_estudio_photo() -> None:
     if not ESTUDIO_PHOTO.exists():
         print(f"[AVISO] No se encontró la foto del estudio en {ESTUDIO_PHOTO}, se omite.")
@@ -209,6 +274,7 @@ def main() -> None:
     manifest: dict[str, dict] = {}
     total_out_kb = 0
 
+    redactions = load_redactions()
     for p in load_projects():
         slug, folder = p["slug"], ROOT / p["folder"]
         if not folder.is_dir():
@@ -227,7 +293,7 @@ def main() -> None:
             base = out_dir / f"{i:02d}-1920"
             entry = {"webp": f"{base.stem}.webp", "jpg": f"{base.stem}.jpg"}
             if needs_build(src, base.with_suffix(".webp")):
-                with Image.open(src) as im:
+                with open_image(src) as im:
                     meta = save_pair(resize_to_width(im, GALLERY_MAX_W), base)
                 entry.update(meta)
                 print(f"  {slug}/{base.stem}.webp  {kb(base.with_suffix('.webp'))} KB "
@@ -242,21 +308,24 @@ def main() -> None:
         cover_src = sources[min(p.get("coverIndex", 1), len(sources)) - 1]
         cover_base = out_dir / "cover-800"
         if needs_build(cover_src, cover_base.with_suffix(".webp")):
-            with Image.open(cover_src) as im:
+            with open_image(cover_src) as im:
                 save_pair(resize_to_width(im, COVER_MAX_W), cover_base)
             print(f"  {slug}/cover-800.webp  {kb(cover_base.with_suffix('.webp'))} KB")
         total_out_kb += kb(cover_base.with_suffix(".webp")) + kb(cover_base.with_suffix(".jpg"))
 
-        plans, docs = process_docs(folder, slug, p.get("redact", []))
+        plans, docs = process_docs(folder, slug, redactions.get(slug, []))
+        photos = process_photos(folder, slug)
 
         manifest[slug] = {
             "cover": {"webp": "cover-800.webp", "jpg": "cover-800.jpg"},
             "images": images,
             "plans": plans,
             "docs": docs,
+            "photos": photos,
         }
         extras = f" + {len(plans)} planos" if plans else ""
         extras += f" + {len(docs)} documentos" if docs else ""
+        extras += f" + {len(photos)} fotos de obra" if photos else ""
         print(f"[OK] {slug}: {len(images)} imágenes{extras}")
 
     process_estudio_photo()

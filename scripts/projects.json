@@ -2,17 +2,63 @@
   "site": {
     "name": "ALEVI DESIGN",
     "tagline": "Alejandra Santos · Diseñadora de Interiores",
-    "description": "Portafolio de ALEVI Design, estudio de diseño de interiores de Alejandra Santos. Proyectos residenciales y comerciales en Panamá.",
-    "url": "https://alejavsantos-cmyk.github.io/alevi-design"
+    "description": "Portafolio de ALEVI Design, estudio de diseño de interiores de Alejandra Santos. Proyectos residenciales y comerciales en Panamá y Miami.",
+    "url": "https://alejavsantos-cmyk.github.io/alevi-design",
+    "hero": {
+      "slug": "doble-altura-san-francisco",
+      "index": 1
+    }
   },
   "projects": [
+    {
+      "slug": "doble-altura-san-francisco",
+      "folder": "doble-altura-san-francisco",
+      "title": "Luz en Doble Altura",
+      "location": "San Francisco, Panamá",
+      "category": "Residencial",
+      "scope": "Sala, den y hall de escaleras",
+      "description": "Una sala de doble altura donde la luz manda. Paneles de madera, una escalera flotante y piezas curvas en terracota que hacen que un espacio enorme se sienta cálido y cercano.",
+      "coverIndex": 2
+    },
+    {
+      "slug": "residencia-miami",
+      "folder": "residencia-miami",
+      "title": "Casa Lino",
+      "location": "Miami, Florida",
+      "category": "Residencial",
+      "scope": "Sala, comedor y suite principal",
+      "description": "Sala, comedor y suite principal bajo un techo de madera inclinado. Una paleta de lino, roble claro y verdes suaves, con chimenea en la habitación y la piscina siempre a la vista."
+    },
+    {
+      "slug": "margarita-colon",
+      "folder": "margarita-colon",
+      "title": "Margarita, Colón",
+      "category": "Residencial",
+      "description": "Baños y habitaciones infantiles rediseñados para una familia. Espacios con color y orden, pensados para crecer con los niños. Este ya está construido: al final verás cómo quedó en la vida real.",
+      "built": true,
+      "location": "Colón, Panamá",
+      "scope": "Baños y habitaciones infantiles",
+      "builtPair": {
+        "render": 5,
+        "photo": 1
+      }
+    },
+    {
+      "slug": "planta-alta-colon",
+      "folder": "planta-alta-colon",
+      "title": "Cuatro Habitaciones, Una Familia",
+      "location": "Colón, Panamá",
+      "category": "Residencial",
+      "scope": "Planta alta completa",
+      "description": "La planta alta de una casa familiar, resuelta de punta a punta: suite principal con walk-in closet y vanity, tres recámaras con personalidad propia y el hall de escaleras. Con planos eléctricos, de iluminación y alzados."
+    },
     {
       "slug": "condado-gardens",
       "folder": "condado-gardens",
       "title": "Condado Gardens",
       "category": "Residencial",
       "description": "Diseño integral de sala, comedor y habitaciones. Un apartamento pensado para el día a día de la familia.",
-      "redact": ["LEYI HUANG"]
+      "scope": "Sala, comedor y habitaciones"
     },
     {
       "slug": "versalles-i",
@@ -20,29 +66,10 @@
       "title": "Versalles I",
       "category": "Residencial",
       "description": "Sala, comedor y den en madera y luz cálida. Un espacio hecho para vivir en calma.",
-      "videosKeep": ["D5_Clip 7_20240904_231045.mp4"]
-    },
-    {
-      "slug": "margarita-colon",
-      "folder": "margarita-colon",
-      "title": "Margarita, Colón",
-      "category": "Residencial",
-      "description": "Baños y habitaciones infantiles rediseñados para una familia. Espacios con color y orden, pensados para crecer con los niños.",
-      "redact": ["MIRVAT"]
-    },
-    {
-      "slug": "clinica-campo-limberg",
-      "folder": "clinica-campo-limberg",
-      "title": "Clínica Campo Limberg",
-      "category": "Comercial / Salud",
-      "description": "Una clínica que no se siente clínica. Interiores cálidos y funcionales para pacientes y equipo médico."
-    },
-    {
-      "slug": "ph-albatross",
-      "folder": "ph-albatross",
-      "title": "Habitación Principal PH Albatross",
-      "category": "Residencial",
-      "description": "El cuarto principal de un penthouse, convertido en refugio. Luz suave, textiles y mobiliario hecho a medida."
+      "videosKeep": [
+        "D5_Clip 7_20240904_231045.mp4"
+      ],
+      "scope": "Sala, comedor y den"
     },
     {
       "slug": "renovacion-cocina",
@@ -50,21 +77,41 @@
       "title": "Renovación de Cocina",
       "category": "Residencial",
       "description": "Renovación completa de una cocina. Mármol, herrajes en cobre y una isla central donde pasa la vida.",
-      "coverIndex": 3
+      "coverIndex": 3,
+      "scope": "Cocina completa"
+    },
+    {
+      "slug": "ph-albatross",
+      "folder": "ph-albatross",
+      "title": "Habitación Principal PH Albatross",
+      "category": "Residencial",
+      "description": "El cuarto principal de un penthouse, convertido en refugio. Luz suave, textiles y mobiliario hecho a medida.",
+      "scope": "Habitación principal"
+    },
+    {
+      "slug": "clinica-campo-limberg",
+      "folder": "clinica-campo-limberg",
+      "title": "Clínica Campo Limberg",
+      "category": "Comercial / Salud",
+      "description": "Una clínica que no se siente clínica. Interiores cálidos y funcionales para pacientes y equipo médico.",
+      "scope": "Clínica médica"
     },
     {
       "slug": "clinica-santiago-medicdent",
       "folder": "clinica-santiago-medicdent",
       "title": "Clínica Santiago Medicdent",
       "category": "Comercial / Salud",
-      "description": "Interiorismo para una clínica dental en Santiago. Recepción y áreas de atención que transmiten confianza."
+      "description": "Interiorismo para una clínica dental en Santiago. Recepción y áreas de atención que transmiten confianza.",
+      "scope": "Clínica dental",
+      "location": "Santiago, Panamá"
     },
     {
       "slug": "villa-navona",
       "folder": "villa-navona",
       "title": "Villa Navona",
       "category": "Residencial",
-      "description": "Propuesta de interiorismo y mobiliario a medida para una villa residencial."
+      "description": "Propuesta de interiorismo y mobiliario a medida para una villa residencial.",
+      "scope": "Mobiliario a medida"
     }
   ]
 }

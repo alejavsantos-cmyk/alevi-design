@@ -1,5 +1,5 @@
 {
-  "condado-gardens": {
+  "doble-altura-san-francisco": {
     "cover": {
       "webp": "cover-800.webp",
       "jpg": "cover-800.jpg"
@@ -9,79 +9,61 @@
         "webp": "01-1920.webp",
         "jpg": "01-1920.jpg",
         "w": 1920,
-        "h": 1440
+        "h": 1292
       },
       {
         "webp": "02-1920.webp",
         "jpg": "02-1920.jpg",
         "w": 1920,
-        "h": 1440
+        "h": 1292
       },
       {
         "webp": "03-1920.webp",
         "jpg": "03-1920.jpg",
         "w": 1920,
-        "h": 1280
+        "h": 1292
       },
       {
         "webp": "04-1920.webp",
         "jpg": "04-1920.jpg",
         "w": 1920,
-        "h": 1440
+        "h": 1468
       },
       {
         "webp": "05-1920.webp",
         "jpg": "05-1920.jpg",
         "w": 1920,
-        "h": 1278
+        "h": 1292
       },
       {
         "webp": "06-1920.webp",
         "jpg": "06-1920.jpg",
-        "w": 1260,
-        "h": 840
+        "w": 1920,
+        "h": 1292
       },
       {
         "webp": "07-1920.webp",
         "jpg": "07-1920.jpg",
         "w": 1920,
-        "h": 1278
+        "h": 1292
       },
       {
         "webp": "08-1920.webp",
         "jpg": "08-1920.jpg",
         "w": 1920,
-        "h": 1278
+        "h": 1292
       },
       {
         "webp": "09-1920.webp",
         "jpg": "09-1920.jpg",
         "w": 1920,
-        "h": 1278
+        "h": 1292
       },
       {
         "webp": "10-1920.webp",
         "jpg": "10-1920.jpg",
         "w": 1920,
-        "h": 1278
-      },
-      {
-        "webp": "11-1920.webp",
-        "jpg": "11-1920.jpg",
-        "w": 1920,
-        "h": 1278
-      },
-      {
-        "webp": "12-1920.webp",
-        "jpg": "12-1920.jpg",
-        "w": 1920,
-        "h": 1278
-      },
-      {
-        "webp": "13-1920.webp",
-        "jpg": "13-1920.jpg",
-        "w": 1920,
-        "h": 1278
+        "h": 1292
       }
     ],
     "plans": [],
@@ -90,19 +72,13 @@
         "pdf": "doc-01.pdf",
         "thumb_webp": "doc-01-thumb.webp",
         "thumb_jpg": "doc-01-thumb.jpg",
-        "label": "Archivo de cotización",
-        "pages": 18
-      },
-      {
-        "pdf": "doc-02.pdf",
-        "thumb_webp": "doc-02-thumb.webp",
-        "thumb_jpg": "doc-02-thumb.jpg",
-        "label": "Shopping list",
-        "pages": 28
+        "label": "Shopping list - Sala, den y hall",
+        "pages": 12
       }
-    ]
+    ],
+    "photos": []
   },
-  "versalles-i": {
+  "residencia-miami": {
     "cover": {
       "webp": "cover-800.webp",
       "jpg": "cover-800.jpg"
@@ -112,59 +88,89 @@
         "webp": "01-1920.webp",
         "jpg": "01-1920.jpg",
         "w": 1920,
-        "h": 1280
+        "h": 1293
       },
       {
         "webp": "02-1920.webp",
         "jpg": "02-1920.jpg",
         "w": 1920,
-        "h": 1280
+        "h": 1293
       },
       {
         "webp": "03-1920.webp",
         "jpg": "03-1920.jpg",
         "w": 1920,
-        "h": 1280
+        "h": 1293
       },
       {
         "webp": "04-1920.webp",
         "jpg": "04-1920.jpg",
         "w": 1920,
-        "h": 1280
+        "h": 1293
       },
       {
         "webp": "05-1920.webp",
         "jpg": "05-1920.jpg",
         "w": 1920,
-        "h": 1280
+        "h": 1293
       },
       {
         "webp": "06-1920.webp",
         "jpg": "06-1920.jpg",
         "w": 1920,
-        "h": 1280
+        "h": 1293
       },
       {
         "webp": "07-1920.webp",
         "jpg": "07-1920.jpg",
         "w": 1920,
-        "h": 1280
+        "h": 1293
       },
       {
         "webp": "08-1920.webp",
         "jpg": "08-1920.jpg",
         "w": 1920,
-        "h": 1280
+        "h": 1293
       },
       {
         "webp": "09-1920.webp",
         "jpg": "09-1920.jpg",
         "w": 1920,
-        "h": 1280
+        "h": 1293
+      },
+      {
+        "webp": "10-1920.webp",
+        "jpg": "10-1920.jpg",
+        "w": 1920,
+        "h": 1293
       }
     ],
-    "plans": [],
-    "docs": []
+    "plans": [
+      {
+        "webp": "plano-01.webp",
+        "jpg": "plano-01.jpg",
+        "label": "Planta de distribución - Opción 2",
+        "w": 1920,
+        "h": 1243
+      },
+      {
+        "webp": "plano-02.webp",
+        "jpg": "plano-02.jpg",
+        "label": "Planta de distribución - Opción 3",
+        "w": 1920,
+        "h": 1243
+      }
+    ],
+    "docs": [
+      {
+        "pdf": "doc-01.pdf",
+        "thumb_webp": "doc-01-thumb.webp",
+        "thumb_jpg": "doc-01-thumb.jpg",
+        "label": "Shopping list - Sala, comedor y master",
+        "pages": 18
+      }
+    ],
+    "photos": []
   },
   "margarita-colon": {
     "cover": {
@@ -288,9 +294,59 @@
         "h": 1243
       }
     ],
-    "docs": []
+    "docs": [],
+    "photos": [
+      {
+        "webp": "foto-01.webp",
+        "jpg": "foto-01.jpg",
+        "w": 1920,
+        "h": 1078
+      },
+      {
+        "webp": "foto-02.webp",
+        "jpg": "foto-02.jpg",
+        "w": 1920,
+        "h": 1078
+      },
+      {
+        "webp": "foto-03.webp",
+        "jpg": "foto-03.jpg",
+        "w": 1920,
+        "h": 1078
+      },
+      {
+        "webp": "foto-04.webp",
+        "jpg": "foto-04.jpg",
+        "w": 1920,
+        "h": 1078
+      },
+      {
+        "webp": "foto-05.webp",
+        "jpg": "foto-05.jpg",
+        "w": 1920,
+        "h": 3420
+      },
+      {
+        "webp": "foto-06.webp",
+        "jpg": "foto-06.jpg",
+        "w": 1920,
+        "h": 3420
+      },
+      {
+        "webp": "foto-07.webp",
+        "jpg": "foto-07.jpg",
+        "w": 1920,
+        "h": 3420
+      },
+      {
+        "webp": "foto-08.webp",
+        "jpg": "foto-08.jpg",
+        "w": 1920,
+        "h": 3420
+      }
+    ]
   },
-  "clinica-campo-limberg": {
+  "planta-alta-colon": {
     "cover": {
       "webp": "cover-800.webp",
       "jpg": "cover-800.jpg"
@@ -300,7 +356,217 @@
         "webp": "01-1920.webp",
         "jpg": "01-1920.jpg",
         "w": 1920,
-        "h": 1194
+        "h": 1292
+      },
+      {
+        "webp": "02-1920.webp",
+        "jpg": "02-1920.jpg",
+        "w": 1920,
+        "h": 1292
+      },
+      {
+        "webp": "03-1920.webp",
+        "jpg": "03-1920.jpg",
+        "w": 1920,
+        "h": 1292
+      },
+      {
+        "webp": "04-1920.webp",
+        "jpg": "04-1920.jpg",
+        "w": 1920,
+        "h": 1278
+      },
+      {
+        "webp": "05-1920.webp",
+        "jpg": "05-1920.jpg",
+        "w": 1920,
+        "h": 1279
+      },
+      {
+        "webp": "06-1920.webp",
+        "jpg": "06-1920.jpg",
+        "w": 1920,
+        "h": 1292
+      },
+      {
+        "webp": "07-1920.webp",
+        "jpg": "07-1920.jpg",
+        "w": 1920,
+        "h": 1292
+      },
+      {
+        "webp": "08-1920.webp",
+        "jpg": "08-1920.jpg",
+        "w": 1920,
+        "h": 1292
+      },
+      {
+        "webp": "09-1920.webp",
+        "jpg": "09-1920.jpg",
+        "w": 1920,
+        "h": 1280
+      },
+      {
+        "webp": "10-1920.webp",
+        "jpg": "10-1920.jpg",
+        "w": 1920,
+        "h": 1292
+      },
+      {
+        "webp": "11-1920.webp",
+        "jpg": "11-1920.jpg",
+        "w": 1920,
+        "h": 1292
+      }
+    ],
+    "plans": [
+      {
+        "webp": "plano-01.webp",
+        "jpg": "plano-01.jpg",
+        "label": "Planta de iluminación y cielo raso",
+        "w": 1920,
+        "h": 1243
+      },
+      {
+        "webp": "plano-02.webp",
+        "jpg": "plano-02.jpg",
+        "label": "Planta eléctrica",
+        "w": 1920,
+        "h": 1243
+      },
+      {
+        "webp": "plano-03.webp",
+        "jpg": "plano-03.jpg",
+        "label": "Alzado - Cuarto principal",
+        "w": 1920,
+        "h": 1243
+      },
+      {
+        "webp": "plano-04.webp",
+        "jpg": "plano-04.jpg",
+        "label": "Alzados - Cuarto niña",
+        "w": 1920,
+        "h": 1243
+      }
+    ],
+    "docs": [],
+    "photos": []
+  },
+  "condado-gardens": {
+    "cover": {
+      "webp": "cover-800.webp",
+      "jpg": "cover-800.jpg"
+    },
+    "images": [
+      {
+        "webp": "01-1920.webp",
+        "jpg": "01-1920.jpg",
+        "w": 1920,
+        "h": 1440
+      },
+      {
+        "webp": "02-1920.webp",
+        "jpg": "02-1920.jpg",
+        "w": 1920,
+        "h": 1440
+      },
+      {
+        "webp": "03-1920.webp",
+        "jpg": "03-1920.jpg",
+        "w": 1920,
+        "h": 1280
+      },
+      {
+        "webp": "04-1920.webp",
+        "jpg": "04-1920.jpg",
+        "w": 1920,
+        "h": 1440
+      },
+      {
+        "webp": "05-1920.webp",
+        "jpg": "05-1920.jpg",
+        "w": 1920,
+        "h": 1278
+      },
+      {
+        "webp": "06-1920.webp",
+        "jpg": "06-1920.jpg",
+        "w": 1260,
+        "h": 840
+      },
+      {
+        "webp": "07-1920.webp",
+        "jpg": "07-1920.jpg",
+        "w": 1920,
+        "h": 1278
+      },
+      {
+        "webp": "08-1920.webp",
+        "jpg": "08-1920.jpg",
+        "w": 1920,
+        "h": 1278
+      },
+      {
+        "webp": "09-1920.webp",
+        "jpg": "09-1920.jpg",
+        "w": 1920,
+        "h": 1278
+      },
+      {
+        "webp": "10-1920.webp",
+        "jpg": "10-1920.jpg",
+        "w": 1920,
+        "h": 1278
+      },
+      {
+        "webp": "11-1920.webp",
+        "jpg": "11-1920.jpg",
+        "w": 1920,
+        "h": 1278
+      },
+      {
+        "webp": "12-1920.webp",
+        "jpg": "12-1920.jpg",
+        "w": 1920,
+        "h": 1278
+      },
+      {
+        "webp": "13-1920.webp",
+        "jpg": "13-1920.jpg",
+        "w": 1920,
+        "h": 1278
+      }
+    ],
+    "plans": [],
+    "docs": [
+      {
+        "pdf": "doc-01.pdf",
+        "thumb_webp": "doc-01-thumb.webp",
+        "thumb_jpg": "doc-01-thumb.jpg",
+        "label": "Archivo de cotización",
+        "pages": 18
+      },
+      {
+        "pdf": "doc-02.pdf",
+        "thumb_webp": "doc-02-thumb.webp",
+        "thumb_jpg": "doc-02-thumb.jpg",
+        "label": "Shopping list",
+        "pages": 28
+      }
+    ],
+    "photos": []
+  },
+  "versalles-i": {
+    "cover": {
+      "webp": "cover-800.webp",
+      "jpg": "cover-800.jpg"
+    },
+    "images": [
+      {
+        "webp": "01-1920.webp",
+        "jpg": "01-1920.jpg",
+        "w": 1920,
+        "h": 1280
       },
       {
         "webp": "02-1920.webp",
@@ -312,17 +578,95 @@
         "webp": "03-1920.webp",
         "jpg": "03-1920.jpg",
         "w": 1920,
-        "h": 1234
+        "h": 1280
       },
       {
         "webp": "04-1920.webp",
         "jpg": "04-1920.jpg",
         "w": 1920,
-        "h": 1214
+        "h": 1280
+      },
+      {
+        "webp": "05-1920.webp",
+        "jpg": "05-1920.jpg",
+        "w": 1920,
+        "h": 1280
+      },
+      {
+        "webp": "06-1920.webp",
+        "jpg": "06-1920.jpg",
+        "w": 1920,
+        "h": 1280
+      },
+      {
+        "webp": "07-1920.webp",
+        "jpg": "07-1920.jpg",
+        "w": 1920,
+        "h": 1280
+      },
+      {
+        "webp": "08-1920.webp",
+        "jpg": "08-1920.jpg",
+        "w": 1920,
+        "h": 1280
+      },
+      {
+        "webp": "09-1920.webp",
+        "jpg": "09-1920.jpg",
+        "w": 1920,
+        "h": 1280
       }
     ],
     "plans": [],
-    "docs": []
+    "docs": [],
+    "photos": []
+  },
+  "renovacion-cocina": {
+    "cover": {
+      "webp": "cover-800.webp",
+      "jpg": "cover-800.jpg"
+    },
+    "images": [
+      {
+        "webp": "01-1920.webp",
+        "jpg": "01-1920.jpg",
+        "w": 1920,
+        "h": 1280
+      },
+      {
+        "webp": "02-1920.webp",
+        "jpg": "02-1920.jpg",
+        "w": 1920,
+        "h": 1280
+      },
+      {
+        "webp": "03-1920.webp",
+        "jpg": "03-1920.jpg",
+        "w": 1920,
+        "h": 1280
+      },
+      {
+        "webp": "04-1920.webp",
+        "jpg": "04-1920.jpg",
+        "w": 1920,
+        "h": 1280
+      },
+      {
+        "webp": "05-1920.webp",
+        "jpg": "05-1920.jpg",
+        "w": 1920,
+        "h": 1280
+      },
+      {
+        "webp": "06-1920.webp",
+        "jpg": "06-1920.jpg",
+        "w": 1920,
+        "h": 1280
+      }
+    ],
+    "plans": [],
+    "docs": [],
+    "photos": []
   },
   "ph-albatross": {
     "cover": {
@@ -386,9 +730,10 @@
       }
     ],
     "plans": [],
-    "docs": []
+    "docs": [],
+    "photos": []
   },
-  "renovacion-cocina": {
+  "clinica-campo-limberg": {
     "cover": {
       "webp": "cover-800.webp",
       "jpg": "cover-800.jpg"
@@ -398,7 +743,7 @@
         "webp": "01-1920.webp",
         "jpg": "01-1920.jpg",
         "w": 1920,
-        "h": 1280
+        "h": 1194
       },
       {
         "webp": "02-1920.webp",
@@ -410,29 +755,18 @@
         "webp": "03-1920.webp",
         "jpg": "03-1920.jpg",
         "w": 1920,
-        "h": 1280
+        "h": 1234
       },
       {
         "webp": "04-1920.webp",
         "jpg": "04-1920.jpg",
         "w": 1920,
-        "h": 1280
-      },
-      {
-        "webp": "05-1920.webp",
-        "jpg": "05-1920.jpg",
-        "w": 1920,
-        "h": 1280
-      },
-      {
-        "webp": "06-1920.webp",
-        "jpg": "06-1920.jpg",
-        "w": 1920,
-        "h": 1280
+        "h": 1214
       }
     ],
     "plans": [],
-    "docs": []
+    "docs": [],
+    "photos": []
   },
   "clinica-santiago-medicdent": {
     "cover": {
@@ -460,7 +794,8 @@
       }
     ],
     "plans": [],
-    "docs": []
+    "docs": [],
+    "photos": []
   },
   "villa-navona": {
     "cover": {
@@ -496,6 +831,7 @@
         "label": "Presentación de diseño - Muebles TV",
         "pages": 8
       }
-    ]
+    ],
+    "photos": []
   }
 }

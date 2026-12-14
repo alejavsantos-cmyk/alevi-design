@@ -27,3 +27,6 @@
 node_modules/
 Thumbs.db
 .DS_Store
+
+# Nombres de clientes para censurar PDFs: solo local, nunca al repo
+scripts/*.local.json

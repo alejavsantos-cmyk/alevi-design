@@ -1,4 +1,4 @@
-/* ALEVI DESIGN — JS mínimo: menú móvil + lightbox de galería.
+/* ALEVI DESIGN — JS mínimo: menú móvil, aparición al scroll y lightbox de galería.
    El efecto b/n → color del grid es 100% CSS (filter + transition). */
 
 (function () {
@@ -14,6 +14,23 @@
       toggle.setAttribute("aria-expanded", String(open));
       toggle.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
     });
+  }
+
+  /* ---------- Aparición suave al hacer scroll ---------- */
+
+  var reveals = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    reveals.forEach(function (el) { io.observe(el); });
+  } else {
+    reveals.forEach(function (el) { el.classList.add("is-visible"); });
   }
 
   /* ---------- Lightbox (páginas de proyecto) ---------- */

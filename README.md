@@ -20,7 +20,8 @@ HTML + CSS + JavaScript vanilla, sin frameworks, listo para GitHub Pages.
 ├── scripts/
 │   ├── optimize-images.py        Optimiza renders, planos y documentos → assets/
 │   ├── optimize-videos.js        Comprime videos originales → assets/video/
-│   ├── projects.json             Datos de cada proyecto (título, categoría, descripción)
+│   ├── projects.json             Datos de cada proyecto (título, ubicación, alcance, descripción)
+│   ├── redact.local.json         Nombres de clientes a censurar en PDFs (solo local, NO va al repo)
 │   └── build.js                  Genera index.html, páginas de proyecto y sitemap.xml
 ├── sitemap.xml
 └── <carpeta>/                    Carpetas con originales pesados — NO van al repo (.gitignore)
@@ -29,7 +30,7 @@ HTML + CSS + JavaScript vanilla, sin frameworks, listo para GitHub Pages.
 ### Carpeta de origen vs. slug público
 
 En `scripts/projects.json` cada proyecto tiene dos identificadores: `folder`
-(la carpeta local con los originales, p. ej. `leyi-huang/`) y `slug` (el nombre
+(la carpeta local con los originales, p. ej. `cliente-x/`) y `slug` (el nombre
 público que aparece en URLs y assets, p. ej. `condado-gardens`). Así los
 nombres de clientes no aparecen en ninguna URL ni archivo publicado.
 
@@ -41,7 +42,18 @@ nombres de clientes no aparecen en ninguna URL ni archivo publicado.
   muestran como imágenes en la sección "Planos"; PDFs multipágina se recomprimen
   (97 MB → ~2.6 MB) y aparecen como tarjetas en "Documentos del proyecto". El
   nombre del archivo se usa como etiqueta visible — ponles nombres presentables.
+- `<carpeta>/fotos/` → fotos reales de la obra terminada. Aparecen en la
+  sección "Así quedó" del proyecto, y el proyecto lleva la etiqueta
+  "Construido" en la portada. La rotación de fotos de celular se corrige sola.
 - `<carpeta>/technical/` → **nunca se publica** (material interno).
+
+### Censura de nombres de clientes
+
+Los nombres que no deben verse en planos y PDFs se listan por slug en
+`scripts/redact.local.json` (está en `.gitignore`, así los nombres no quedan
+en el código público). El optimizador tapa cada aparición con el color del
+fondo que la rodea, así que la censura no se nota. Si agregas un proyecto con
+PDFs, añade ahí sus nombres **antes** de correr el optimizador.
 
 Las carpetas originales viven en esta misma carpeta local pero están
 **excluidas del repositorio** por el `.gitignore` (lista blanca: se ignora todo
